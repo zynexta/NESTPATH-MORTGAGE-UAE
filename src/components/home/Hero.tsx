@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, User } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -36,32 +37,32 @@ export function Hero() {
           className="object-cover object-[65%_center] sm:object-center"
           sizes="100vw"
         />
-        {/* Balanced charcoal editorial gradient: preserves villa & skyline detail while ensuring crisp text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-[#1e1e1e]/55 to-black/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25 lg:hidden" />
+        {/* Light charcoal gradient preserving crisp villa & skyline clarity while keeping left text legible */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15" />
       </motion.div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 xl:py-32">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Side: Main Editorial Content */}
-          <div className="lg:col-span-7 space-y-7">
+          <div className="lg:col-span-7 space-y-6">
             <motion.div
               initial={initialFade}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="inline-flex items-center gap-4"
             >
-              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.24em] text-white/90 pb-2 border-b border-white/30">
+              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.24em] text-white/90">
                 UAE MORTGAGE ADVISORY
               </span>
-              <span className="hidden sm:block w-12 h-px bg-white/35 mb-2" />
+              <span className="hidden sm:block w-12 h-px bg-white/40" />
             </motion.div>
 
             <motion.h1
               initial={initialFade}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-              className="font-heading font-bold text-[2.5rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.04] tracking-[-0.025em] text-white max-w-[15ch]"
+              className="font-heading font-bold text-[2.15rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.06] tracking-[-0.025em] text-white max-w-[15ch]"
             >
               A clearer path to your new home.
             </motion.h1>
@@ -70,7 +71,7 @@ export function Hero() {
               initial={initialFade}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
-              className="text-base sm:text-[17px] text-white/85 leading-[1.65] max-w-xl"
+              className="text-base sm:text-[17px] text-white/85 leading-[1.6] max-w-xl"
             >
               Navigating property finance shouldn&apos;t feel complicated. We help residents, non-residents and investors explore mortgage options with clarity and confidence, from your first conversation to your new keys.
             </motion.p>
@@ -82,37 +83,39 @@ export function Hero() {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
             >
               <Link
-                href="/home-loans"
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-white text-black text-sm font-medium rounded-[2px] hover:bg-white/90 transition-all duration-200"
+                href="/eligibility"
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-white text-black text-sm font-medium rounded-lg hover:bg-white/90 transition-all duration-200"
               >
-                <span>Explore Your Mortgage Options</span>
+                <span>Check Your Eligibility</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-black/35 backdrop-blur-sm border border-white/45 text-white text-sm font-medium rounded-[2px] hover:bg-white hover:text-black hover:border-white transition-all duration-200"
+              <a
+                href={SITE_CONFIG.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-black/40 backdrop-blur-sm border border-white/45 text-white text-sm font-medium rounded-lg hover:bg-white hover:text-black hover:border-white transition-all duration-200"
               >
-                <User className="w-4 h-4" strokeWidth={1.75} />
+                <WhatsAppIcon className="w-4 h-4" color="#25D366" />
                 <span>Speak to an Advisor</span>
-              </Link>
+              </a>
             </motion.div>
           </div>
 
-          {/* Right Side: Frosted Glassmorphism White Mortgage Rates Card */}
+          {/* Right Side: Frosted Glass Mortgage Rates Card */}
           <motion.div
             initial={initialCard}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: "easeOut" }}
             className="lg:col-span-5 flex lg:justify-end"
           >
-            <div className="w-full max-w-md bg-white/75 backdrop-blur-xl text-[#0F172A] rounded-[22px] shadow-[0_24px_60px_rgba(0,0,0,0.28)] border border-white/65 ring-1 ring-inset ring-white/50 p-7 sm:p-8">
+            <div className="relative overflow-hidden w-full max-w-md bg-white/85 backdrop-blur-2xl backdrop-saturate-150 text-[#0F172A] rounded-[22px] shadow-[0_24px_64px_rgba(0,0,0,0.34),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/75 p-5 sm:p-7 lg:p-8">
               {/* Card Header */}
               <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-900/10">
-                <span className="text-sm font-medium text-[#1E293B]">
+                <span className="font-heading font-bold text-base text-[#0F172A]">
                   {heroRatesCard.headerLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#15803D] bg-white/60 px-2.5 py-1 rounded-full border border-emerald-600/15">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#15803D] bg-emerald-500/15 px-3 py-1 rounded-full">
                   <span
                     className="w-2 h-2 rounded-full bg-[#16A34A]"
                     aria-hidden="true"
@@ -121,34 +124,41 @@ export function Hero() {
                 </span>
               </div>
 
-              {/* Rate Rows */}
+              {/* Rate Rows with Vertical Divider + Two-Line Description */}
               <div className="divide-y divide-slate-900/10">
                 {heroRatesCard.rates.map((item) => (
                   <div
                     key={item.label}
-                    className="py-5 flex items-baseline justify-between gap-4"
+                    className="py-4 sm:py-5 flex items-center gap-3 sm:gap-5"
                   >
-                    <span className="font-heading font-bold text-3xl sm:text-[2.125rem] tracking-tight text-[#0F172A]">
+                    <span className="font-heading font-bold text-2xl sm:text-[2rem] tracking-tight text-[#0F172A] w-20 sm:w-28 shrink-0">
                       {item.rate}
                     </span>
-                    <span className="text-sm sm:text-[15px] font-medium text-[#334155]">
-                      {item.label}
-                    </span>
+                    <div className="w-px h-9 bg-slate-900/15 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="font-heading font-bold text-sm sm:text-[15px] text-[#0F172A] leading-tight">
+                        {item.label}
+                      </p>
+                      <p className="text-xs text-[#475569] mt-1 leading-snug">
+                        {item.subtitle}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
 
               {/* Card Footer */}
-              <div className="pt-5 border-t border-slate-900/10 space-y-3">
-                <p className="text-xs text-[#475569] leading-relaxed">
-                  {heroRatesCard.footnote}
-                </p>
+              <div className="pt-4 border-t border-slate-900/10 space-y-3">
+                <div className="flex items-start gap-2 text-xs text-[#475569] leading-relaxed">
+                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#64748B]" />
+                  <p>{heroRatesCard.footnote}</p>
+                </div>
                 <Link
                   href={heroRatesCard.ctaHref}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#334155] underline underline-offset-4 decoration-slate-900/25 hover:decoration-[#0F172A] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A] hover:text-[#334155] transition-colors"
                 >
                   <span>{heroRatesCard.ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

@@ -32,7 +32,7 @@ export default function CalculatorsHubPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <Link
             href="/calculators/mortgage-calculator"
-            className="border border-black/15 p-8 hover:border-black transition-colors group flex flex-col justify-between"
+            className="rounded-2xl border border-black/15 p-8 hover:border-black transition-colors group flex flex-col justify-between"
           >
             <div>
               <Calculator className="w-7 h-7 text-black mb-5" strokeWidth={1.75} />
@@ -51,7 +51,7 @@ export default function CalculatorsHubPage() {
 
           <Link
             href="/calculators/eligibility-calculator"
-            className="border border-black/15 p-8 hover:border-black transition-colors group flex flex-col justify-between"
+            className="rounded-2xl border border-black/15 p-8 hover:border-black transition-colors group flex flex-col justify-between"
           >
             <div>
               <ShieldCheck className="w-7 h-7 text-black mb-5" strokeWidth={1.75} />

@@ -4,8 +4,9 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 const enquirySchema = z.object({
   fullName: z.string().min(2, "Please enter your full name."),
@@ -43,19 +44,23 @@ export function EnquiryForm({
     },
   });
 
+  const buildWhatsAppUrl = (values: EnquiryValues) =>
+    `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      `Hello NESTPATH, I would like a mortgage consultation.\nName: ${values.fullName}\nResidency: ${values.residency}\nTopic: ${values.serviceType}\nProperty Value: ${values.propertyValue || "Not specified"}\nEmail: ${values.email}\nPhone: ${values.phone}\nNotes: ${values.notes || "None"}`
+    )}`;
+
   const onSubmit = (data: EnquiryValues) => {
     setPreparedData(data);
+    window.open(buildWhatsAppUrl(data), "_blank", "noopener,noreferrer");
   };
 
   const whatsappPrefillUrl = preparedData
-    ? `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-        `Hello NESTPATH, I would like a mortgage consultation.\nName: ${preparedData.fullName}\nResidency: ${preparedData.residency}\nTopic: ${preparedData.serviceType}\nProperty Value: ${preparedData.propertyValue || "Not specified"}\nEmail: ${preparedData.email}\nPhone: ${preparedData.phone}\nNotes: ${preparedData.notes || "None"}`
-      )}`
+    ? buildWhatsAppUrl(preparedData)
     : SITE_CONFIG.whatsappHref;
 
   if (preparedData) {
     return (
-      <div className="border border-black/15 bg-[#f7f7f7] p-6 sm:p-8 space-y-5">
+      <div className="rounded-2xl border border-black/15 bg-[#f7f7f7] p-6 sm:p-8 space-y-5">
         <div className="flex items-start gap-3">
           <CheckCircle2 className="w-6 h-6 text-black shrink-0 mt-0.5" />
           <div>
@@ -68,7 +73,7 @@ export function EnquiryForm({
           </div>
         </div>
 
-        <div className="bg-white border border-black/10 p-4 text-sm space-y-1.5 text-[#303030]">
+        <div className="bg-white rounded-xl border border-black/10 p-4 text-sm space-y-1.5 text-[#303030]">
           <p>
             <strong className="text-black">Name:</strong> {preparedData.fullName}
           </p>
@@ -91,9 +96,9 @@ export function EnquiryForm({
             href={whatsappPrefillUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-black text-white text-sm font-medium hover:bg-[#303030] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-black text-white text-sm font-medium hover:bg-[#303030] transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" color="#25D366" />
             <span>Send via WhatsApp</span>
           </a>
           <a
@@ -102,7 +107,7 @@ export function EnquiryForm({
             )}&body=${encodeURIComponent(
               `Name: ${preparedData.fullName}\nPhone: ${preparedData.phone}\nResidency: ${preparedData.residency}\nTopic: ${preparedData.serviceType}\nNotes: ${preparedData.notes || ""}`
             )}`}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-black text-black text-sm font-medium hover:bg-black hover:text-white transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-black text-black text-sm font-medium hover:bg-black hover:text-white transition-colors"
           >
             <span>Open in Email Client</span>
           </a>
@@ -124,7 +129,7 @@ export function EnquiryForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="border border-black/15 bg-white p-6 sm:p-8 space-y-5"
+      className="rounded-2xl border border-black/15 bg-white p-6 sm:p-8 space-y-5"
       noValidate
     >
       <div>
@@ -146,7 +151,7 @@ export function EnquiryForm({
             type="text"
             placeholder="Your full name"
             {...register("fullName")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           />
           {errors.fullName && (
             <p className="text-xs text-black font-medium mt-1">
@@ -164,7 +169,7 @@ export function EnquiryForm({
             type="tel"
             placeholder="+971 50 000 0000"
             {...register("phone")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           />
           {errors.phone && (
             <p className="text-xs text-black font-medium mt-1">
@@ -184,7 +189,7 @@ export function EnquiryForm({
             type="email"
             placeholder="name@example.com"
             {...register("email")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           />
           {errors.email && (
             <p className="text-xs text-black font-medium mt-1">
@@ -200,7 +205,7 @@ export function EnquiryForm({
           <select
             id="residency"
             {...register("residency")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           >
             <option value="UAE Resident">UAE Resident</option>
             <option value="UAE National">UAE National</option>
@@ -217,13 +222,13 @@ export function EnquiryForm({
           <select
             id="serviceType"
             {...register("serviceType")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           >
             <option value="First Home Mortgage">First Home Mortgage</option>
             <option value="Ready Property Purchase">Ready Property Purchase</option>
-            <option value="Off-Plan & Handover">Off-Plan & Handover</option>
+            <option value="Off-Plan & Handover">Off-Plan &amp; Handover</option>
             <option value="Non-Resident Mortgage">Non-Resident Mortgage</option>
-            <option value="Buyout & Refinance">Buyout & Refinance</option>
+            <option value="Buyout & Refinance">Buyout &amp; Refinance</option>
             <option value="Equity Release">Equity Release</option>
             <option value="Islamic Home Finance">Islamic Home Finance</option>
             <option value="Commercial Mortgage">Commercial Mortgage</option>
@@ -239,7 +244,7 @@ export function EnquiryForm({
             type="text"
             placeholder="e.g. AED 2,000,000"
             {...register("propertyValue")}
-            className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+            className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
           />
         </div>
       </div>
@@ -253,15 +258,16 @@ export function EnquiryForm({
           rows={3}
           placeholder="Tell us about your timeline, emirate, or questions..."
           {...register("notes")}
-          className="w-full border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
+          className="w-full rounded-lg border border-black/20 px-3.5 py-2.5 text-sm text-black bg-white focus:outline-none focus:border-black"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-black text-white text-sm font-medium hover:bg-[#303030] transition-colors cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-black text-white text-sm font-medium hover:bg-[#303030] transition-colors cursor-pointer"
       >
-        <span>Prepare Consultation Request</span>
+        <WhatsAppIcon className="w-4 h-4" color="#25D366" />
+        <span>Send Consultation via WhatsApp</span>
         <ArrowRight className="w-4 h-4" />
       </button>
     </form>

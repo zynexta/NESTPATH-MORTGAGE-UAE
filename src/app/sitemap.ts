@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/data/site";
-import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -25,21 +24,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/islamic-finance",
     "/eligibility",
     "/partners",
-    "/about/our-history",
-    "/about/our-team",
     "/about/faqs",
-    "/about/blog",
     "/about/careers",
     "/contact",
     "/privacy-policy",
     "/terms-and-conditions",
   ];
 
-  const blogRoutes = BLOG_POSTS.map((post) => `/about/blog/${post.slug}`);
-
-  return [...staticRoutes, ...blogRoutes].map((route) => ({
+  return staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: "2026-12-18",
+    lastModified: "2026-12-19",
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1.0 : 0.8,
   }));

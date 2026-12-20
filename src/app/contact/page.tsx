@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { EnquiryForm } from "@/components/common/EnquiryForm";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-black text-white py-16 sm:py-20">
+      <section className="bg-black text-white pt-28 pb-14 sm:pt-32 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Contact Us" }]} tone="dark" />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-3">
@@ -32,7 +33,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-black/15 p-7 space-y-6">
+            <div className="bg-white rounded-2xl border border-black/15 p-7 space-y-6">
               <h2 className="font-heading font-bold text-2xl text-black">
                 Direct Channels
               </h2>
@@ -96,9 +97,9 @@ export default function ContactPage() {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#303030] text-white text-sm font-medium hover:bg-black transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#303030] text-white text-sm font-medium hover:bg-black transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" color="#25D366" />
                   <span>Message on WhatsApp</span>
                 </a>
               </div>

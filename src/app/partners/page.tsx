@@ -33,7 +33,7 @@ export default function PartnersPage() {
             {PARTNER_PLACEHOLDERS.map((partner) => (
               <div
                 key={partner.name}
-                className="border border-black/15 bg-[#f7f7f7] p-8 flex flex-col justify-between min-h-[160px]"
+                className="rounded-2xl border border-black/15 bg-[#f7f7f7] p-8 flex flex-col justify-between min-h-[160px]"
               >
                 <span className="text-[11px] uppercase tracking-[0.18em] text-[#303030]/60">
                   {partner.category}

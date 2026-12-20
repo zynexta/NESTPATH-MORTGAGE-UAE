@@ -252,7 +252,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "Because non-resident underwriting criteria—such as accepted nationalities, minimum income thresholds, and document attestation—differ significantly from resident loans, working with a dedicated advisor saves weeks of trial and error.",
     ],
     whoItIsFor: [
-      "International investors acquiring ready residential properties in Dubai or Abu Dhabi",
+      "International investors acquiring ready residential properties in Dubai and the UAE",
       "Overseas salaried executives and business owners diversifying into UAE real estate",
       "GCC nationals and expats living abroad seeking a second home or rental asset",
     ],

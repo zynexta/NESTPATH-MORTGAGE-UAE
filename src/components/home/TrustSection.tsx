@@ -1,106 +1,240 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowRight,
+  Building2,
   Compass,
-  Layers,
   FileCheck2,
   KeyRound,
-  Building2,
+  Layers,
+  ShieldCheck,
+  Zap,
 } from "lucide-react";
-import { SectionHeading } from "@/components/common/SectionHeading";
 
-const TRUST_PILLARS = [
+const TRUST_INDICATORS = [
   {
+    icon: ShieldCheck,
+    label: "UAE Compliant Guidance",
+  },
+  {
+    icon: Layers,
+    label: "Lender Network Access",
+  },
+  {
+    icon: Zap,
+    label: "End-to-End Support",
+  },
+];
+
+const TRUST_CARDS = [
+  {
+    number: "01",
     icon: Compass,
     title: "Personalised Mortgage Guidance",
     description:
       "Every buyer's residency, income structure, and timeline is different. We tailor our guidance to your exact financial profile.",
+    href: "/home-loans/first-home",
   },
   {
+    number: "02",
     icon: Layers,
     title: "Understanding Available Options",
     description:
       "Compare fixed, variable, and Sharia-compliant Islamic financing structures with clear explanations of fees and terms.",
+    href: "/islamic-finance",
   },
   {
+    number: "03",
     icon: FileCheck2,
     title: "Support Through Documentation",
     description:
       "From salary certificates and bank statements to corporate financials, we help organise clean, lender-ready files.",
+    href: "/eligibility",
   },
   {
+    number: "04",
     icon: Building2,
     title: "Access to Relevant Solutions",
     description:
       "Navigate resident, non-resident, off-plan handover, commercial, and refinancing pathways across the UAE.",
+    href: "/home-loans",
   },
   {
+    number: "05",
     icon: KeyRound,
     title: "Guidance to Key Handover",
     description:
       "Structured coordination through pre-approval, independent valuation, Final Offer Letter, and property transfer.",
+    href: "/contact",
   },
 ];
 
 export function TrustSection() {
-  return (
-    <section className="bg-[#303030] text-white py-20 lg:py-28 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <SectionHeading
-              eyebrow="Why NESTPATH"
-              title="Expert mortgage guidance, from first conversation to keys."
-              description="Property financing in the UAE involves strict Central Bank ratios, lender-specific policies, and tight transfer timelines. We bring clarity to every stage."
-              tone="dark"
-            />
-          </div>
+  const prefersReducedMotion = useReducedMotion();
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {TRUST_PILLARS.map((pillar, index) => {
-              const Icon = pillar.icon;
+  return (
+    <section className="relative bg-[#292929] text-white py-10 lg:py-14 overflow-hidden border-t border-white/10">
+      {/* Background Image: Monochrome Dubai Skyline & Curved Architectural Light Arcs */}
+      <div className="absolute inset-0 pointer-events-none select-none">
+        <Image
+          src="/images/why-nestpath-bg.jpg"
+          alt="Monochrome Dubai skyline architectural silhouette"
+          fill
+          className="object-cover object-left-bottom opacity-85"
+          sizes="100vw"
+        />
+        {/* Subtle radial & directional vignette to preserve legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#242424]/70 via-[#292929]/55 to-[#242424]/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/25" />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column (~40% width) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="lg:col-span-5 space-y-4 lg:pt-2 lg:pr-4"
+          >
+            <div className="inline-flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-white/80" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">
+                WHY NESTPATH
+              </span>
+            </div>
+
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.35rem] leading-[1.08] tracking-tight text-white">
+              Expert mortgage guidance, from first conversation{" "}
+              <span className="italic font-medium text-white/95">to keys.</span>
+            </h2>
+
+            <p className="text-sm text-[#BDBDBD] leading-relaxed max-w-md">
+              Property financing in the UAE involves strict Central Bank ratios, lender-specific policies, and tight transfer timelines. We bring clarity to every stage.
+            </p>
+
+            {/* Three Compact Trust Indicators */}
+            <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15 border-t border-white/10 max-w-md">
+              {TRUST_INDICATORS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="py-2.5 sm:py-0 sm:pt-2 sm:px-3 sm:first:pl-0 sm:last:pr-0 flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1.5"
+                  >
+                    <Icon className="w-4 h-4 text-white/85" strokeWidth={1.6} />
+                    <span className="text-[11px] font-medium text-[#BDBDBD] leading-snug">
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Right Column (~60% width): 2x3 Compact Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {TRUST_CARDS.map((card, index) => {
+              const Icon = card.icon;
               return (
-                <div
-                  key={pillar.title}
-                  className="bg-white text-black p-6 sm:p-7 rounded-xl border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.18)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.24)] transition-all duration-200 flex flex-col justify-between"
+                <motion.div
+                  key={card.number}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: prefersReducedMotion ? 0 : index * 0.06,
+                    ease: "easeOut",
+                  }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-10 h-10 bg-[#f7f7f7] border border-black/10 rounded-lg flex items-center justify-center text-black">
-                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                  <Link
+                    href={card.href}
+                    className="group relative h-full bg-[#2e2e2e]/70 backdrop-blur-xl rounded-[14px] border border-[#555555]/80 shadow-[0_10px_26px_rgba(0,0,0,0.28)] hover:border-white/50 hover:bg-[#353535]/80 hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden"
+                  >
+                    {/* Subtle top-edge highlight */}
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="w-7 h-7 rounded-[7px] bg-white/[0.08] border border-white/20 flex items-center justify-center text-white group-hover:border-white/40 transition-colors">
+                          <Icon className="w-3.5 h-3.5" strokeWidth={1.6} />
+                        </div>
+                        <span className="font-heading font-medium text-[11px] tracking-[0.14em] text-white/55">
+                          {card.number}
+                        </span>
                       </div>
-                      <span className="font-heading font-bold text-xs tracking-[0.18em] text-[#303030]/40">
-                        0{index + 1}
+
+                      <h3 className="font-heading font-semibold text-[14px] text-white leading-snug mt-2.5">
+                        {card.title}
+                      </h3>
+                      <p className="mt-1 text-[12px] text-[#BDBDBD] leading-snug pr-2 sm:pr-8">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    <div className="flex justify-end mt-2">
+                      <span className="w-6 h-6 rounded-[6px] bg-white/[0.07] border border-white/20 flex items-center justify-center text-white/80 group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-200">
+                        <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>
-                    <h3 className="font-heading font-bold text-lg text-black leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-[#303030]/80 leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </div>
+                  </Link>
+                </motion.div>
               );
             })}
 
-            {/* 6th Card: Black Philosophy Card */}
-            <div className="bg-black text-white p-6 sm:p-7 rounded-xl border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.28)] flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/55">
-                    Our Philosophy
-                  </span>
-                  <span className="font-heading font-bold text-xs tracking-[0.18em] text-white/40">
-                    06
-                  </span>
+            {/* Card 06: Distinctive Light Philosophy Card with Seamless Blended Architectural Photo */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: prefersReducedMotion ? 0 : 0.3,
+                ease: "easeOut",
+              }}
+            >
+              <Link
+                href="/eligibility"
+                className="group relative h-full bg-[#ECEEEF] text-black rounded-[14px] border border-white/80 shadow-[0_10px_26px_rgba(0,0,0,0.28)] hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden"
+              >
+                {/* Full-bleed seamless architectural photograph blend (no hard rectangular edges) */}
+                <div className="pointer-events-none absolute inset-0">
+                  <Image
+                    src="/images/hero-villa-dubai.jpg"
+                    alt="Contemporary UAE residential architecture"
+                    fill
+                    className="object-cover object-right-bottom opacity-35"
+                    sizes="360px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#ECEEEF] via-[#ECEEEF]/90 to-[#ECEEEF]/30" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#ECEEEF]/85 via-transparent to-[#ECEEEF]/45" />
                 </div>
-                <p className="font-heading font-bold text-2xl text-white leading-tight">
-                  &ldquo;A clear path home.&rdquo;
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#303030]/75">
+                      OUR PHILOSOPHY
+                    </span>
+                    <span className="font-heading font-medium text-[11px] tracking-[0.14em] text-[#303030]/55">
+                      06
+                    </span>
+                  </div>
+
+                  <p className="font-heading font-bold text-lg sm:text-xl text-black tracking-tight leading-snug mt-2.5">
+                    &ldquo;A clear path home.&rdquo;
+                  </p>
+                </div>
+
+                <p className="relative z-10 mt-3 text-[12px] text-[#303030]/85 leading-snug max-w-[26ch]">
+                  Transparent communication without jargon or guesswork.
                 </p>
-              </div>
-              <p className="mt-6 pt-4 border-t border-white/15 text-xs text-white/65 leading-relaxed">
-                Transparent communication without jargon or guesswork.
-              </p>
-            </div>
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>

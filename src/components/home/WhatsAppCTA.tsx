@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MessageCircle, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, CheckCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { NestpathMonogram } from "@/components/common/NestpathLogo";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 export function WhatsAppCTA() {
   return (
@@ -34,14 +35,14 @@ export function WhatsAppCTA() {
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-5 h-5" color="#25D366" />
                 <span>Start WhatsApp Chat</span>
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 border border-white/35 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-white/35 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
               >
                 <span>Schedule a Call</span>
                 <ArrowRight className="w-4 h-4" />
@@ -49,44 +50,73 @@ export function WhatsAppCTA() {
             </div>
           </div>
 
-          {/* Right Minimal Mobile Communication Visual */}
+          {/* Right WhatsApp Advisory Preview Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-sm bg-[#303030] border border-white/15 p-6 shadow-2xl space-y-5">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
+            <div className="w-full max-w-sm bg-[#242424] rounded-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+              {/* WhatsApp-style Header */}
+              <div className="bg-[#303030] px-5 py-4 flex items-center justify-between border-b border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-white flex items-center justify-center">
+                  <div className="relative w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0">
                     <NestpathMonogram tone="dark" className="h-5 w-auto" />
+                    <span
+                      className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#25D366] border-2 border-[#303030]"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div>
                     <p className="font-heading font-bold text-sm text-white">
                       NESTPATH Advisory
                     </p>
-                    <p className="text-[11px] text-white/60">
-                      UAE Mortgage Desk
+                    <p className="text-[11px] text-[#25D366] font-medium flex items-center gap-1">
+                      <span>WhatsApp Business</span>
                     </p>
                   </div>
                 </div>
-                <span className="text-[10px] uppercase tracking-widest px-2 py-1 border border-white/25 text-white/75">
-                  Direct
-                </span>
+                <div className="w-8 h-8 rounded-lg bg-[#25D366]/15 border border-[#25D366]/30 flex items-center justify-center">
+                  <WhatsAppIcon className="w-4 h-4" color="#25D366" />
+                </div>
               </div>
 
-              <div className="space-y-3 text-xs">
-                <div className="bg-black/40 border border-white/10 p-3.5 text-white/85 leading-relaxed">
-                  &ldquo;Hi NESTPATH, I&apos;m a UAE resident looking at a 2.2M AED apartment in Dubai. What down payment should I budget?&rdquo;
+              {/* Chat Thread */}
+              <div className="p-5 space-y-3.5 text-xs bg-gradient-to-b from-[#1e1e1e] to-[#242424]">
+                <div className="bg-[#303030] border border-white/10 rounded-xl rounded-tl-sm p-3.5 text-white/90 leading-relaxed max-w-[90%]">
+                  <p>
+                    &ldquo;Hi NESTPATH, I&apos;m a UAE resident looking at a 2.2M AED apartment in Dubai. What down payment should I budget?&rdquo;
+                  </p>
+                  <span className="block text-[10px] text-white/45 text-right mt-1.5">
+                    10:14 AM
+                  </span>
                 </div>
-                <div className="bg-white text-black p-3.5 leading-relaxed ml-4">
-                  <p className="font-medium mb-1">NESTPATH Advisor</p>
+
+                <div className="bg-white text-black rounded-xl rounded-tr-sm p-3.5 leading-relaxed ml-5 shadow-md">
+                  <p className="font-heading font-bold text-[11px] text-[#303030] mb-1">
+                    NESTPATH Advisor
+                  </p>
                   <p className="text-[#303030]">
                     For a first residential purchase under AED 5M as an expat resident, typical minimum down payment is 20% (AED 440,000), plus ~6–7% for DLD &amp; transaction fees. Let&apos;s review your DBR to confirm borrowing capacity.
                   </p>
+                  <div className="flex items-center justify-end gap-1 mt-1.5 text-[10px] text-[#303030]/60">
+                    <span>10:15 AM</span>
+                    <CheckCheck className="w-3.5 h-3.5 text-[#25D366]" />
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-white/55">
-                <span>{SITE_CONFIG.officeHours}</span>
-                <span>{SITE_CONFIG.phoneDisplay}</span>
-              </div>
+              {/* Bottom Quick Action Bar */}
+              <a
+                href={SITE_CONFIG.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3.5 bg-[#303030] border-t border-white/10 flex items-center justify-between text-xs hover:bg-[#383838] transition-colors group"
+              >
+                <span className="text-white/75 truncate">
+                  {SITE_CONFIG.officeHours} · {SITE_CONFIG.phoneDisplay}
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium text-[#25D366] shrink-0 ml-2">
+                  <span>Chat</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -94,4 +124,3 @@ export function WhatsAppCTA() {
     </section>
   );
 }
-

@@ -40,7 +40,7 @@ export default function HomeLoansHubPage() {
               <Link
                 key={service.slug}
                 href={`/home-loans/${service.slug}`}
-                className="border border-black/15 p-7 hover:border-black transition-colors group flex flex-col justify-between bg-white"
+                className="rounded-2xl border border-black/15 p-7 hover:border-black transition-colors group flex flex-col justify-between bg-white"
               >
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.18em] text-[#303030]/60 mb-2">

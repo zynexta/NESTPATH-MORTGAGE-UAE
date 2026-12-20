@@ -1,44 +1,36 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { EligibilityCalculator } from "@/components/calculators/EligibilityCalculator";
-import { EnquiryForm } from "@/components/common/EnquiryForm";
+import { EligibilityWizard } from "@/components/calculators/EligibilityWizard";
 
 export const metadata: Metadata = {
   title: "Check My Eligibility | NESTPATH Mortgage Brokers",
   description:
-    "Estimate your UAE mortgage eligibility and prepare a tailored consultation request with NESTPATH.",
+    "Complete NESTPATH's 8-step UAE mortgage eligibility check and connect directly with an advisor on WhatsApp.",
 };
 
 export default function CheckEligibilityPage() {
   return (
     <>
-      <section className="bg-black text-white py-16 sm:py-20">
+      <section className="bg-black text-white pt-28 pb-12 sm:pt-32 sm:pb-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Check My Eligibility" }]} tone="dark" />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-3">
             Pre-Approval Readiness
           </p>
           <h1 className="font-heading font-bold text-3xl sm:text-5xl text-white leading-[1.08]">
-            Check My Mortgage Eligibility
+            Check Your Mortgage Eligibility
           </h1>
           <p className="mt-4 text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
-            Start by estimating your indicative borrowing capacity below, then prepare a consultation request for a detailed lender-by-lender review.
+            Answer a few quick questions in about 2 minutes and send your profile directly to a NESTPATH advisor on WhatsApp.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#f7f7f7] py-14 lg:py-20 border-b border-black/10">
+      <section className="bg-[#f7f7f7] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <EligibilityCalculator />
-        </div>
-      </section>
-
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <EnquiryForm heading="Request a Personalised Eligibility Review" />
+          <EligibilityWizard />
         </div>
       </section>
     </>
   );
 }
-

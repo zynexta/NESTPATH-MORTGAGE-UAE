@@ -9,15 +9,15 @@ export const SITE_CONFIG = {
   fullName: "NESTPATH Mortgage Brokers",
   tagline: "A clear path home.",
   url: "https://nestpath.ae",
-  // Editable placeholders — replace with verified client details
-  phoneDisplay: "+971 [XX] [XXX XXXX]",
-  phoneHref: "tel:+971000000000",
-  whatsappNumber: "971000000000",
+  // Contact & WhatsApp details
+  phoneDisplay: "8891003031",
+  phoneHref: "tel:8891003031",
+  whatsappNumber: "918891003031",
   whatsappHref:
-    "https://wa.me/971000000000?text=Hello%20NESTPATH%2C%20I%20would%20like%20to%20discuss%20my%20mortgage%20options%20in%20the%20UAE.",
+    "https://wa.me/918891003031?text=Hello%20NESTPATH%2C%20I%20would%20like%20to%20discuss%20my%20mortgage%20options%20in%20the%20UAE.",
   email: "advisory@nestpath.ae",
   officeHours: "Monday – Friday, 9:00 AM – 6:00 PM GST",
-  officeAddress: "[Office Suite, Business District, UAE — Placeholder Address]",
+  officeAddress: "[Office Suite, Dubai, UAE — Placeholder Address]",
   tradeLicensePlaceholder: "[DED / Regulatory License Details — Placeholder]",
   illustrativeRates: [
     {
@@ -44,9 +44,21 @@ export const SITE_CONFIG = {
     headerLabel: "Home loan rates from",
     statusLabel: "Updated",
     rates: [
-      { rate: "3.99%", label: "3-year fixed" },
-      { rate: "4.19%", label: "5-year fixed" },
-      { rate: "7%", label: "Variable" },
+      {
+        rate: "3.99%",
+        label: "3-year fixed",
+        subtitle: "Stable rate, predictable payments",
+      },
+      {
+        rate: "4.19%",
+        label: "5-year fixed",
+        subtitle: "Longer term rate security",
+      },
+      {
+        rate: "7.00%",
+        label: "Variable",
+        subtitle: "Rate that moves with the market",
+      },
     ],
     footnote:
       "Indicative rates. Your rate depends on your profile and the property.",
@@ -143,27 +155,12 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Islamic Finance", href: "/islamic-finance" },
   {
     label: "About Us",
-    href: "/about/our-history",
+    href: "/about/faqs",
     children: [
-      {
-        label: "Our History",
-        href: "/about/our-history",
-        description: "Our philosophy and approach to UAE mortgage advisory.",
-      },
-      {
-        label: "Our Team",
-        href: "/about/our-team",
-        description: "Meet the advisors guiding your financing journey.",
-      },
       {
         label: "FAQs",
         href: "/about/faqs",
         description: "Clear answers to common UAE mortgage questions.",
-      },
-      {
-        label: "Blog",
-        href: "/about/blog",
-        description: "Insights on UAE property financing and regulations.",
       },
       {
         label: "Careers",

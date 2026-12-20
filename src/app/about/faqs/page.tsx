@@ -16,7 +16,7 @@ export default function FAQsPage() {
       <section className="bg-black text-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
-            items={[{ label: "About Us", href: "/about/our-history" }, { label: "FAQs" }]}
+            items={[{ label: "About Us" }, { label: "FAQs" }]}
             tone="dark"
           />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-3">

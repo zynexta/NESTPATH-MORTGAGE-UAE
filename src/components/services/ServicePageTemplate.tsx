@@ -44,7 +44,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/55" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
           <Breadcrumb items={breadcrumbItems} tone="dark" />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/65 mb-3">
             {data.eyebrow}
@@ -59,7 +59,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
             <Link
               href="/eligibility"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
             >
               <span>Check My Eligibility</span>
               <ArrowRight className="w-4 h-4" />
@@ -68,7 +68,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               href={SITE_CONFIG.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/40 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-white/40 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp an Advisor</span>
@@ -98,7 +98,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               ))}
             </div>
 
-            <div className="lg:col-span-5 bg-[#f7f7f7] border border-black/15 p-6 sm:p-8">
+            <div className="lg:col-span-5 bg-[#f7f7f7] rounded-2xl border border-black/15 p-6 sm:p-8">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#303030]/65 mb-4">
                 Who This Service Is For
               </p>
@@ -131,7 +131,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             {data.benefits.map((benefit) => (
               <div
                 key={benefit.title}
-                className="border border-white/15 bg-black/25 p-6 sm:p-7"
+                className="rounded-2xl border border-white/15 bg-black/25 p-6 sm:p-7"
               >
                 <h3 className="font-heading font-bold text-lg text-white">
                   {benefit.title}
@@ -159,7 +159,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               {data.eligibilityConsiderations.map((point) => (
                 <li
                   key={point}
-                  className="p-4 border border-black/10 bg-[#f7f7f7] text-sm text-[#303030] leading-relaxed"
+                  className="p-4 rounded-xl border border-black/10 bg-[#f7f7f7] text-sm text-[#303030] leading-relaxed"
                 >
                   {point}
                 </li>
@@ -178,9 +178,9 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               {data.processSteps.map((step) => (
                 <div
                   key={step.step}
-                  className="border border-black/15 p-6 bg-white"
+                  className="rounded-2xl border border-black/15 p-6 bg-white"
                 >
-                  <span className="inline-block px-2.5 py-1 bg-black text-white font-heading font-bold text-xs mb-3">
+                  <span className="inline-block px-2.5 py-1 rounded-md bg-black text-white font-heading font-bold text-xs mb-3">
                     {step.step}
                   </span>
                   <h3 className="font-heading font-bold text-lg text-black">
@@ -215,7 +215,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             {data.requiredDocuments.map((group) => (
               <div
                 key={group.category}
-                className="bg-white border border-black/15 p-6 space-y-3"
+                className="bg-white rounded-2xl border border-black/15 p-6 space-y-3"
               >
                 <div className="flex items-center gap-2 font-heading font-bold text-base text-black">
                   <FileText className="w-4 h-4" />
@@ -268,7 +268,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               <Link
                 key={rel.href}
                 href={rel.href}
-                className="bg-white border border-black/15 p-6 hover:border-black transition-colors group flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-black/15 p-6 hover:border-black transition-colors group flex flex-col justify-between"
               >
                 <div>
                   <h3 className="font-heading font-bold text-lg text-black">

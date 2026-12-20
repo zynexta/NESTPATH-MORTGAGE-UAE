@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/common/SectionHeading";
 
 const SOLUTIONS = [
   {
@@ -10,39 +9,34 @@ const SOLUTIONS = [
       "Structured pre-approval, down payment planning, and step-by-step guidance for your first UAE home.",
     href: "/home-loans/first-home",
     image: "/images/residential-interior.jpg",
-    tag: "Resident & National",
   },
   {
     title: "Ready Property Mortgages",
     description:
       "Financing for completed villas, townhouses, and apartments across Dubai, Sharjah, Ajman, and the UAE.",
     href: "/home-loans/mortgage-in-dubai",
-    image: "/images/hero-architecture.jpg",
-    tag: "Ready Properties",
+    image: "/images/hero-villa-dubai.jpg",
   },
   {
     title: "Off-Plan & Handover",
     description:
       "Navigate developer-approved banks and arrange timely completion financing ahead of property handover.",
     href: "/home-loans/off-plan-handover",
-    image: "/images/dubai-skyline.jpg",
-    tag: "Under Construction",
+    image: "/images/offplan-construction.jpg",
   },
   {
     title: "Non-Resident Mortgages",
     description:
       "Cross-border mortgage structuring for overseas buyers and GCC investors purchasing UAE real estate.",
     href: "/home-loans/non-resident",
-    image: "/images/hero-architecture.jpg",
-    tag: "International",
+    image: "/images/dubai-waterfront-skyline.jpg",
   },
   {
     title: "Refinancing & Equity Release",
     description:
       "Review existing mortgage rates, transfer your loan, or unlock capital tied up in your property.",
     href: "/refinance/buyout-mortgage-transfer",
-    image: "/images/residential-interior.jpg",
-    tag: "Buyout & Equity",
+    image: "/images/hero-architecture.jpg",
   },
   {
     title: "Commercial Mortgages",
@@ -50,63 +44,67 @@ const SOLUTIONS = [
       "Tailored financing structures for offices, retail spaces, warehouses, and business premises.",
     href: "/home-loans/commercial-mortgages",
     image: "/images/commercial-architecture.jpg",
-    tag: "Business Assets",
   },
 ];
 
 export function MortgageServices() {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-[#f7f7f7] py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
-          <SectionHeading
-            eyebrow="Mortgage Solutions"
-            title="A mortgage for every situation."
-            description="Whether you are purchasing your first apartment, transferring an existing facility, or investing from abroad, explore dedicated pathways built around UAE lending rules."
-          />
+        {/* Header Row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#303030]/70 mb-3">
+              MORTGAGE SOLUTIONS
+            </p>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] tracking-tight text-black">
+              A mortgage for every situation.
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#303030]/80 leading-relaxed">
+              Whether you are purchasing your first apartment, transferring an existing facility, or investing from abroad, explore dedicated pathways built around UAE lending rules.
+            </p>
+          </div>
+
           <Link
             href="/home-loans"
-            className="inline-flex items-center gap-2 text-sm font-medium text-black border-b border-black pb-1 hover:opacity-70 transition-opacity shrink-0"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-black text-white text-sm font-medium rounded-lg hover:bg-[#303030] transition-colors shrink-0"
           >
             <span>Explore All Mortgage Options</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 6 Compact Rounded White Cards with Inset Rounded Images */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {SOLUTIONS.map((item) => (
             <Link
               key={item.title}
               href={item.href}
-              className="group border border-black/15 bg-white hover:border-black transition-all duration-300 flex flex-col"
+              className="group bg-white rounded-2xl border border-black/10 shadow-[0_6px_22px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.08)] hover:border-black/20 transition-all duration-300 p-3 pb-4 flex flex-col"
             >
-              <div className="relative h-52 w-full overflow-hidden bg-[#f7f7f7]">
+              <div className="relative h-32 sm:h-36 w-full overflow-hidden rounded-xl bg-[#f0f0f0]">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover grayscale group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                <span className="absolute top-4 left-4 px-2.5 py-1 bg-white text-black text-[11px] font-medium uppercase tracking-wider">
-                  {item.tag}
-                </span>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="px-2 pt-3.5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-heading font-bold text-xl text-black">
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-black tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm text-[#303030]/80 leading-relaxed">
+                  <p className="mt-1.5 text-[13px] text-[#303030]/75 leading-relaxed line-clamp-2">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between text-xs font-medium text-black">
+                <div className="mt-3.5 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-black">
                   <span>Explore more</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
                 </div>
               </div>
             </Link>
@@ -116,4 +114,3 @@ export function MortgageServices() {
     </section>
   );
 }
-

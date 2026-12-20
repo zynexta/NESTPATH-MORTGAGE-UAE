@@ -29,7 +29,7 @@ export default function CareersPage() {
       <section className="bg-black text-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb
-            items={[{ label: "About Us", href: "/about/our-history" }, { label: "Careers" }]}
+            items={[{ label: "About Us" }, { label: "Careers" }]}
             tone="dark"
           />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-3">
@@ -55,7 +55,7 @@ export default function CareersPage() {
             </p>
             <div className="space-y-4 pt-2">
               {OPEN_ROLES.map((role) => (
-                <div key={role.title} className="border border-black/15 p-6 bg-[#f7f7f7]">
+                <div key={role.title} className="rounded-2xl border border-black/15 p-6 bg-[#f7f7f7]">
                   <span className="text-[11px] uppercase tracking-[0.16em] text-[#303030]/60">
                     {role.type}
                   </span>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/common/BackToTop";
+import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { SITE_CONFIG } from "@/data/site";
 
 /**
@@ -60,11 +60,11 @@ export default function RootLayout({
       className={`${headingFont.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-black font-sans selection:bg-[#303030] selection:text-white">
-        <AnnouncementBar />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <BackToTop />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

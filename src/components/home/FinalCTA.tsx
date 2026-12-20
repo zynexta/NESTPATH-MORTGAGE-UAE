@@ -17,14 +17,14 @@ export function FinalCTA() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
           <Link
             href="/eligibility"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
           >
             <span>Check Your Eligibility</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/35 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg border border-white/35 text-white text-sm font-medium hover:bg-white hover:text-black transition-colors"
           >
             <Phone className="w-4 h-4" />
             <span>Speak to Our Team</span>

@@ -40,9 +40,9 @@ export function EligibilityCalculator() {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 border border-black/15 bg-white">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
       {/* Left: Inputs */}
-      <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6">
+      <div className="lg:col-span-7 bg-white rounded-2xl border border-black/10 shadow-[0_10px_32px_rgba(0,0,0,0.05)] p-6 sm:p-8 space-y-6">
         <div className="border-b border-black/10 pb-4">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#303030]/65 font-medium">
             Indicative Borrowing Capacity
@@ -57,7 +57,7 @@ export function EligibilityCalculator() {
           <label className="block text-sm font-medium text-[#303030] mb-2.5">
             Residency Status
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {[
               { id: "resident", label: "UAE Resident" },
               { id: "national", label: "UAE National" },
@@ -69,7 +69,7 @@ export function EligibilityCalculator() {
                   key={item.id}
                   type="button"
                   onClick={() => setResidencyStatus(item.id as ResidencyStatus)}
-                  className={`py-2.5 px-3 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                     active
                       ? "bg-black text-white border-black"
                       : "bg-white text-[#303030] border-black/20 hover:border-black"
@@ -100,7 +100,7 @@ export function EligibilityCalculator() {
               onChange={(e) =>
                 setMonthlyIncome(Math.max(0, Number(e.target.value) || 0))
               }
-              className="w-32 text-right font-heading font-bold text-sm text-black border border-black/20 px-3 py-1.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
+              className="w-32 text-right font-heading font-bold text-sm text-black rounded-lg border border-black/20 px-3 py-1.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
             />
           </div>
           <input
@@ -133,7 +133,7 @@ export function EligibilityCalculator() {
               onChange={(e) =>
                 setMonthlyCommitments(Math.max(0, Number(e.target.value) || 0))
               }
-              className="w-full font-heading font-bold text-sm text-black border border-black/20 px-3.5 py-2.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
+              className="w-full font-heading font-bold text-sm text-black rounded-lg border border-black/20 px-3.5 py-2.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
             />
             <p className="text-[11px] text-[#303030]/60 mt-1">
               Car loans, personal loans, or existing mortgages.
@@ -156,7 +156,7 @@ export function EligibilityCalculator() {
               onChange={(e) =>
                 setCreditCardLimits(Math.max(0, Number(e.target.value) || 0))
               }
-              className="w-full font-heading font-bold text-sm text-black border border-black/20 px-3.5 py-2.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
+              className="w-full font-heading font-bold text-sm text-black rounded-lg border border-black/20 px-3.5 py-2.5 bg-[#f7f7f7] focus:outline-none focus:border-black"
             />
             <p className="text-[11px] text-[#303030]/60 mt-1">
               Typically factored at 5% of total limit per month.
@@ -215,7 +215,7 @@ export function EligibilityCalculator() {
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 p-3.5 bg-[#f7f7f7] border border-black/10 text-xs text-[#303030]/80 leading-relaxed">
+        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#f7f7f7] border border-black/10 text-xs text-[#303030]/80 leading-relaxed">
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-black" />
           <p>
             <strong>Estimation Assumptions:</strong> Uses a 50% Debt-Burden Ratio (DBR) ceiling, 5% monthly allowance on credit card limits, and indicative minimum down payments (15% UAE National, 20% Resident, 40% Non-Resident). Actual lender underwriting, stress-test rates, and age caps vary by bank.
@@ -224,7 +224,7 @@ export function EligibilityCalculator() {
       </div>
 
       {/* Right: Dark Results */}
-      <div className="lg:col-span-5 bg-[#303030] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+      <div className="lg:col-span-5 bg-[#303030] text-white rounded-2xl border border-white/10 shadow-[0_16px_42px_rgba(0,0,0,0.18)] p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-white/60 font-medium">
             Estimated Borrowing Power
@@ -273,7 +273,7 @@ export function EligibilityCalculator() {
         <div className="mt-8 pt-6 border-t border-white/15 space-y-3">
           <Link
             href="/contact"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
           >
             <span>Request Advisor Assessment</span>
             <ArrowRight className="w-4 h-4" />
@@ -282,7 +282,7 @@ export function EligibilityCalculator() {
             href={SITE_CONFIG.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp These Figures</span>
