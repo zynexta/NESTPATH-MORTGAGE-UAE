@@ -162,6 +162,11 @@ export function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm text-white/80">
                 <li>
+                  <Link href="/about" className="hover:text-white transition-colors">
+                    {tNav("About NESTPATH")}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/partners" className="hover:text-white transition-colors">
                     {isArabic ? "الشركاء" : "Partners"}
                   </Link>

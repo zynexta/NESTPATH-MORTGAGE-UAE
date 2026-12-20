@@ -282,6 +282,17 @@ export function MobileBottomNav() {
                 {activeSheet === "more" && (
                   <>
                     <MoreSheetRow
+                      href="/about"
+                      icon={<Layers className="w-4 h-4" />}
+                      title={tNav("About NESTPATH")}
+                      subtitle={
+                        isArabic
+                          ? "رسالتنا ورؤيتنا وقيادتنا"
+                          : "Our mission, vision & leadership"
+                      }
+                      onClose={() => setActiveSheet(null)}
+                    />
+                    <MoreSheetRow
                       href="/islamic-finance"
                       icon={<MoonStar className="w-4 h-4" />}
                       title={tNav("Islamic Finance")}

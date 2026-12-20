@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   whatsappNumber: "971504338366",
   whatsappHref:
     "https://wa.me/971504338366?text=Hello%20NESTPATH%2C%20I%20would%20like%20to%20discuss%20my%20mortgage%20options%20in%20the%20UAE.",
-  email: "advisory@nestpathmortgages.ae",
+  email: "info@nestpathmortgages.ae",
   officeHours: "Monday – Friday, 9:00 AM – 6:00 PM GST",
   officeAddress: "Dubai - United Arab Emirates",
   tradeLicensePlaceholder: "[DED / Regulatory License Details — Placeholder]",
@@ -154,8 +154,13 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "About Us",
-    href: "/about/faqs",
+    href: "/about",
     children: [
+      {
+        label: "About NESTPATH",
+        href: "/about",
+        description: "Our mission, vision, approach, and leadership.",
+      },
       {
         label: "FAQs",
         href: "/about/faqs",

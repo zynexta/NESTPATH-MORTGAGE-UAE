@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/islamic-finance",
     "/eligibility",
     "/partners",
+    "/about",
     "/about/faqs",
     "/about/careers",
     "/contact",

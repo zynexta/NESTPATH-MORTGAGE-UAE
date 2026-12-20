@@ -5,6 +5,7 @@ export const AR_TRANSLATIONS = {
     "Islamic Finance": "التمويل الإسلامي",
     Refinance: "إعادة التمويل",
     "About Us": "عن نست باث",
+    "About NESTPATH": "عن نست باث",
     "First Home": "المنزل الأول",
     "Off-plan & Handover": "قيد الإنشاء والتسليم",
     "Non-resident Mortgages": "تمويل غير المقيمين",
