@@ -116,9 +116,9 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
       </section>
 
       {/* 5. Benefits & Available Options */}
-      <section className="bg-[#303030] text-white py-16 lg:py-24">
+      <section className="bg-[#303030] text-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-2xl mb-10">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-2">
               Key Advantages
             </p>
@@ -127,16 +127,31 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {data.benefits.map((benefit) => (
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              data.benefits.length === 2 || data.benefits.length === 4
+                ? "lg:grid-cols-2"
+                : "lg:grid-cols-3"
+            } gap-5`}
+          >
+            {data.benefits.map((benefit, idx) => (
               <div
                 key={benefit.title}
-                className="rounded-2xl border border-white/15 bg-black/25 p-6 sm:p-7"
+                className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-md p-5 sm:p-6 hover:border-white/35 hover:bg-white/[0.08] transition-all duration-200"
               >
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                <div className="flex items-center justify-between mb-3.5">
+                  <span className="w-8 h-8 rounded-lg bg-white/[0.08] border border-white/15 flex items-center justify-center text-white">
+                    <Check className="w-4 h-4" />
+                  </span>
+                  <span className="font-heading font-medium text-xs tracking-[0.14em] text-white/50">
+                    0{idx + 1}
+                  </span>
+                </div>
                 <h3 className="font-heading font-bold text-lg text-white">
                   {benefit.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-white/75 leading-relaxed">
+                <p className="mt-2 text-sm text-white/75 leading-relaxed">
                   {benefit.description}
                 </p>
               </div>
@@ -175,10 +190,12 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               How it works with NESTPATH.
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-              {data.processSteps.map((step) => (
+              {data.processSteps.map((step, idx) => (
                 <div
                   key={step.step}
-                  className="rounded-2xl border border-black/15 p-6 bg-white"
+                  className={`rounded-2xl border border-black/15 p-6 bg-white ${
+                    data.processSteps.length === 3 && idx === 2 ? "sm:col-span-2" : ""
+                  }`}
                 >
                   <span className="inline-block px-2.5 py-1 rounded-md bg-black text-white font-heading font-bold text-xs mb-3">
                     {step.step}
@@ -263,7 +280,11 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           <h2 className="font-heading font-bold text-xl sm:text-2xl text-black mb-6">
             Related Pathways &amp; Tools
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div
+            className={`grid grid-cols-1 ${
+              data.relatedSlugs.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+            } gap-5`}
+          >
             {data.relatedSlugs.map((rel) => (
               <Link
                 key={rel.href}

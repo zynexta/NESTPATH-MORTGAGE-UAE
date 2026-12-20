@@ -202,17 +202,16 @@ export function TrustSection() {
                 href="/eligibility"
                 className="group relative h-full bg-[#ECEEEF] text-black rounded-[14px] border border-white/80 shadow-[0_10px_26px_rgba(0,0,0,0.28)] hover:-translate-y-0.5 transition-all duration-300 p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden"
               >
-                {/* Full-bleed seamless architectural photograph blend (no hard rectangular edges) */}
+                {/* Full-bleed seamless architectural photograph blend with light left-side fade */}
                 <div className="pointer-events-none absolute inset-0">
                   <Image
                     src="/images/hero-villa-dubai.jpg"
                     alt="Contemporary UAE residential architecture"
                     fill
-                    className="object-cover object-right-bottom opacity-35"
+                    className="object-cover object-right-bottom opacity-70"
                     sizes="360px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#ECEEEF] via-[#ECEEEF]/90 to-[#ECEEEF]/30" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#ECEEEF]/85 via-transparent to-[#ECEEEF]/45" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#ECEEEF] via-[#ECEEEF]/70 to-transparent" />
                 </div>
 
                 <div className="relative z-10">
