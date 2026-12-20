@@ -3,6 +3,8 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { AR_TRANSLATIONS } from "@/data/translations";
 
 const GUIDE_TOPICS = [
   {
@@ -37,6 +39,8 @@ const GUIDE_TOPICS = [
 
 export function SEOContentSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { isArabic } = useLanguage();
+  const ar = AR_TRANSLATIONS.guide;
 
   const scrollByCard = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -51,10 +55,12 @@ export function SEOContentSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div className="max-w-2xl space-y-2">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#303030]/65">
-              UAE Property Finance Guide
+              {isArabic ? ar.eyebrow : "UAE Property Finance Guide"}
             </p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-black leading-[1.15] tracking-tight">
-              Navigating mortgage options across Dubai and the UAE.
+              {isArabic
+                ? ar.title
+                : "Navigating mortgage options across Dubai and the UAE."}
             </h2>
           </div>
 
@@ -83,30 +89,37 @@ export function SEOContentSection() {
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {GUIDE_TOPICS.map((topic) => (
-            <Link
-              key={topic.title}
-              href={topic.href}
-              className="group snap-start shrink-0 w-[76vw] sm:w-[290px] lg:w-[305px] bg-[#f7f7f7] rounded-2xl border border-black/10 p-5 flex flex-col justify-between hover:bg-white hover:border-black/30 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] transition-all duration-200"
-            >
-              <div>
-                <span className="inline-block text-[10px] font-medium uppercase tracking-[0.16em] text-[#303030]/65 px-2.5 py-0.5 rounded-md bg-white border border-black/10 mb-3">
-                  {topic.tag}
-                </span>
-                <h3 className="font-heading font-bold text-base text-black leading-snug">
-                  {topic.title}
-                </h3>
-                <p className="mt-2 text-[13px] text-[#303030]/80 leading-relaxed line-clamp-3">
-                  {topic.body}
-                </p>
-              </div>
+          {GUIDE_TOPICS.map((topic, idx) => {
+            const arTopic = ar.topics[idx];
+            return (
+              <Link
+                key={topic.title}
+                href={topic.href}
+                className="group snap-start shrink-0 w-[76vw] sm:w-[290px] lg:w-[305px] bg-[#f7f7f7] rounded-2xl border border-black/10 p-5 flex flex-col justify-between hover:bg-white hover:border-black/30 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] transition-all duration-200"
+              >
+                <div>
+                  <span className="inline-block text-[10px] font-medium uppercase tracking-[0.16em] text-[#303030]/65 px-2.5 py-0.5 rounded-md bg-white border border-black/10 mb-3">
+                    {isArabic ? arTopic?.tag ?? topic.tag : topic.tag}
+                  </span>
+                  <h3 className="font-heading font-bold text-base text-black leading-snug">
+                    {isArabic ? arTopic?.title ?? topic.title : topic.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] text-[#303030]/80 leading-relaxed line-clamp-3">
+                    {isArabic ? arTopic?.body ?? topic.body : topic.body}
+                  </p>
+                </div>
 
-              <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between text-xs font-medium text-black">
-                <span>{topic.linkLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-          ))}
+                <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between text-xs font-medium text-black">
+                  <span>
+                    {isArabic
+                      ? arTopic?.linkLabel ?? topic.linkLabel
+                      : topic.linkLabel}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform rtl:rotate-180" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

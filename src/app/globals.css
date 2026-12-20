@@ -36,6 +36,16 @@ h1, h2, h3, h4, .font-heading {
   letter-spacing: -0.02em;
 }
 
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .font-heading {
+  font-family: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
 /* Custom monochrome range slider styling for calculators */
 input[type="range"].np-slider {
   -webkit-appearance: none;

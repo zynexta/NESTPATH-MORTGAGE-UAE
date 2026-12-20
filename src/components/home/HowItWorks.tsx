@@ -8,6 +8,8 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { useLanguage } from "@/context/LanguageContext";
+import { AR_TRANSLATIONS } from "@/data/translations";
 
 const STEPS = [
   {
@@ -46,14 +48,20 @@ const STEPS = [
 
 export function HowItWorks() {
   const prefersReducedMotion = useReducedMotion();
+  const { isArabic } = useLanguage();
+  const ar = AR_TRANSLATIONS.howItWorks;
 
   return (
     <section className="bg-white py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="How It Works"
-          title="Your journey home, made clearer."
-          description="A structured four-step advisory process designed to remove uncertainty before you commit."
+          eyebrow={isArabic ? ar.eyebrow : "How It Works"}
+          title={isArabic ? ar.title : "Your journey home, made clearer."}
+          description={
+            isArabic
+              ? ar.description
+              : "A structured four-step advisory process designed to remove uncertainty before you commit."
+          }
           className="mb-10 lg:mb-12"
         />
 
@@ -73,6 +81,11 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {STEPS.map((step, idx) => {
             const Icon = step.icon;
+            const title = isArabic ? ar.steps[idx]?.title ?? step.title : step.title;
+            const description = isArabic
+              ? ar.steps[idx]?.description ?? step.description
+              : step.description;
+            const tag = isArabic ? ar.steps[idx]?.tag ?? step.tag : step.tag;
 
             return (
               <motion.div
@@ -99,16 +112,16 @@ export function HowItWorks() {
                   </div>
 
                   <h3 className="font-heading font-bold text-lg text-black leading-snug">
-                    {step.title}
+                    {title}
                   </h3>
                   <p className="mt-2 text-[13px] text-[#303030]/80 leading-relaxed">
-                    {step.description}
+                    {description}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-black/10">
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#303030]/60">
-                    {step.tag}
+                    {tag}
                   </span>
                 </div>
               </motion.div>

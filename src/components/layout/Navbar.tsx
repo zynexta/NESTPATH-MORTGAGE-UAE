@@ -12,14 +12,22 @@ import {
 import { MAIN_NAV, SITE_CONFIG } from "@/data/site";
 import { NestpathLogo } from "@/components/common/NestpathLogo";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { useLanguage } from "@/context/LanguageContext";
+import { AR_TRANSLATIONS } from "@/data/translations";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { isArabic, toggleLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+
+  const tNav = (label: string) =>
+    isArabic
+      ? AR_TRANSLATIONS.nav[label as keyof typeof AR_TRANSLATIONS.nav] ?? label
+      : label;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -92,7 +100,7 @@ export function Navbar() {
                         : "text-[#303030] hover:text-black hover:bg-black/5"
                     }`}
                   >
-                    {item.label}
+                    {tNav(item.label)}
                   </Link>
                 );
               }
@@ -116,7 +124,7 @@ export function Navbar() {
                         : "text-[#303030] hover:text-black hover:bg-black/5"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    <span>{tNav(item.label)}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
@@ -125,7 +133,7 @@ export function Navbar() {
                   </button>
 
                   {isOpen && item.children && (
-                    <div className="absolute left-0 top-full pt-3 w-[340px] z-50">
+                    <div className="absolute start-0 top-full pt-3 w-[340px] z-50">
                       <div className="bg-white rounded-2xl border border-black/10 shadow-[0_18px_44px_rgba(0,0,0,0.16)] p-2">
                         {item.children.map((child) => (
                           <Link
@@ -136,13 +144,15 @@ export function Navbar() {
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-medium text-black">
-                                {child.label}
+                                {tNav(child.label)}
                               </span>
-                              <ArrowRight className="w-3.5 h-3.5 text-black/40 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+                              <ArrowRight className="w-3.5 h-3.5 text-black/40 group-hover:text-black group-hover:translate-x-0.5 transition-all rtl:rotate-180" />
                             </div>
-                            <p className="text-xs text-[#303030]/70 mt-0.5 line-clamp-1">
-                              {child.description}
-                            </p>
+                            {!isArabic && (
+                              <p className="text-xs text-[#303030]/70 mt-0.5 line-clamp-1">
+                                {child.description}
+                              </p>
+                            )}
                           </Link>
                         ))}
                       </div>
@@ -153,39 +163,97 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: WhatsApp + Check My Eligibility Rectangular CTAs */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          {/* Right: Compact EN/AR Sliding Toggle + WhatsApp + Check My Eligibility (Uniform h-10 Alignment) */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleLang}
+              dir="ltr"
+              aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
+              className="relative h-10 inline-flex items-center p-1 rounded-lg bg-white/12 border border-white/25 backdrop-blur-sm cursor-pointer select-none"
+            >
+              <span
+                className={`absolute top-1 bottom-1 left-1 w-8 rounded-[6px] bg-white shadow-sm transition-transform duration-200 ease-out ${
+                  isArabic ? "translate-x-8" : "translate-x-0"
+                }`}
+                aria-hidden="true"
+              />
+              <span
+                className={`relative z-10 w-8 h-full flex items-center justify-center text-[11px] font-heading font-bold transition-colors duration-200 ${
+                  !isArabic ? "text-black" : "text-white/80"
+                }`}
+              >
+                EN
+              </span>
+              <span
+                className={`relative z-10 w-8 h-full flex items-center justify-center text-[11px] font-heading font-bold transition-colors duration-200 ${
+                  isArabic ? "text-black" : "text-white/80"
+                }`}
+              >
+                AR
+              </span>
+            </button>
+
             <a
               href={SITE_CONFIG.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/40 bg-white/[0.08] backdrop-blur-sm text-white text-[13px] font-medium hover:bg-white hover:text-black hover:border-white transition-all duration-200 whitespace-nowrap"
+              className="h-10 inline-flex items-center gap-2 px-3.5 rounded-lg border border-white/40 bg-white/[0.08] backdrop-blur-sm text-white text-[13px] font-medium hover:bg-white hover:text-black hover:border-white transition-all duration-200 whitespace-nowrap"
             >
               <WhatsAppIcon className="w-4 h-4" color="#25D366" />
-              <span>WhatsApp</span>
+              <span>{isArabic ? tNav("whatsapp") : "WhatsApp"}</span>
             </a>
+
             <Link
               href="/eligibility"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-black border border-white/20 text-white text-[13px] font-medium hover:bg-[#1e1e1e] transition-all duration-200 whitespace-nowrap"
+              className="group h-10 inline-flex items-center gap-2 px-4 rounded-lg bg-black border border-white/20 text-white text-[13px] font-medium hover:bg-[#1e1e1e] transition-all duration-200 whitespace-nowrap"
             >
-              <span>Check My Eligibility</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <span>{isArabic ? tNav("eligibility") : "Check My Eligibility"}</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180" />
             </Link>
           </div>
 
-          {/* Mobile Hamburger */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleLang}
+              dir="ltr"
+              aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
+              className="relative h-9 inline-flex items-center p-0.5 rounded-lg bg-white/15 border border-white/30 backdrop-blur-sm cursor-pointer select-none"
+            >
+              <span
+                className={`absolute top-0.5 bottom-0.5 left-0.5 w-7 rounded-[6px] bg-white shadow-sm transition-transform duration-200 ease-out ${
+                  isArabic ? "translate-x-7" : "translate-x-0"
+                }`}
+                aria-hidden="true"
+              />
+              <span
+                className={`relative z-10 w-7 h-full flex items-center justify-center text-[10px] font-heading font-bold transition-colors duration-200 ${
+                  !isArabic ? "text-black" : "text-white/85"
+                }`}
+              >
+                EN
+              </span>
+              <span
+                className={`relative z-10 w-7 h-full flex items-center justify-center text-[10px] font-heading font-bold transition-colors duration-200 ${
+                  isArabic ? "text-black" : "text-white/85"
+                }`}
+              >
+                AR
+              </span>
+            </button>
             <Link
               href="/eligibility"
-              className="px-3.5 py-1.5 rounded-lg border border-white/40 bg-white/10 text-xs font-medium text-white"
+              className="h-9 inline-flex items-center px-3 rounded-lg border border-white/40 bg-white/10 text-xs font-medium text-white"
             >
-              Eligibility
+              {isArabic ? tNav("eligibilityShort") : "Eligibility"}
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="p-2 rounded-lg border border-white/30 bg-black/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
+              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-white/30 bg-black/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -209,7 +277,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="block py-3 px-2 text-sm font-medium text-black border-b border-black/10"
                   >
-                    {item.label}
+                    {tNav(item.label)}
                   </Link>
                 );
               }
@@ -223,7 +291,7 @@ export function Navbar() {
                     }
                     className="w-full flex items-center justify-between py-3 px-2 text-sm font-medium text-black cursor-pointer"
                   >
-                    <span>{item.label}</span>
+                    <span>{tNav(item.label)}</span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform ${
                         isExpanded ? "rotate-180" : ""
@@ -231,7 +299,7 @@ export function Navbar() {
                     />
                   </button>
                   {isExpanded && item.children && (
-                    <div className="pb-3 pl-4 space-y-1">
+                    <div className="pb-3 ps-4 space-y-1">
                       {item.children.map((child) => (
                         <Link
                           key={child.href + child.label}
@@ -239,7 +307,7 @@ export function Navbar() {
                           onClick={() => setMobileOpen(false)}
                           className="block py-2 px-2 text-sm text-[#303030] hover:text-black"
                         >
-                          {child.label}
+                          {tNav(child.label)}
                         </Link>
                       ))}
                     </div>
@@ -256,15 +324,15 @@ export function Navbar() {
                 className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-black text-sm font-medium text-black"
               >
                 <WhatsAppIcon className="w-4 h-4" color="#25D366" />
-                <span>WhatsApp Advisor</span>
+                <span>{tNav("whatsappAdvisor")}</span>
               </a>
               <Link
                 href="/eligibility"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-black text-white text-sm font-medium"
               >
-                <span>Check My Eligibility</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{tNav("eligibility")}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
           </div>
