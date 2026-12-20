@@ -8,16 +8,16 @@ export const SITE_CONFIG = {
   name: "NESTPATH",
   fullName: "NESTPATH Mortgage Brokers",
   tagline: "A clear path home.",
-  url: "https://nestpath.ae",
-  // Contact & WhatsApp details
-  phoneDisplay: "8891003031",
-  phoneHref: "tel:8891003031",
-  whatsappNumber: "918891003031",
+  url: "https://nestpathmortgages.ae",
+  contactName: "Adnan Khan",
+  phoneDisplay: "+971 50 433 8366",
+  phoneHref: "tel:+971504338366",
+  whatsappNumber: "971504338366",
   whatsappHref:
-    "https://wa.me/918891003031?text=Hello%20NESTPATH%2C%20I%20would%20like%20to%20discuss%20my%20mortgage%20options%20in%20the%20UAE.",
-  email: "advisory@nestpath.ae",
+    "https://wa.me/971504338366?text=Hello%20NESTPATH%2C%20I%20would%20like%20to%20discuss%20my%20mortgage%20options%20in%20the%20UAE.",
+  email: "advisory@nestpathmortgages.ae",
   officeHours: "Monday – Friday, 9:00 AM – 6:00 PM GST",
-  officeAddress: "[Office Suite, Dubai, UAE — Placeholder Address]",
+  officeAddress: "Dubai - United Arab Emirates",
   tradeLicensePlaceholder: "[DED / Regulatory License Details — Placeholder]",
   illustrativeRates: [
     {

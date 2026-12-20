@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, User } from "lucide-react";
 import { NestpathLogo, NestpathMonogram } from "@/components/common/NestpathLogo";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { SITE_CONFIG } from "@/data/site";
@@ -45,7 +45,7 @@ export function Footer() {
       </div>
 
       {/* Main Charcoal Footer */}
-      <div className="bg-[#303030] text-white border-t border-white/10 pb-20 lg:pb-0">
+      <div className="bg-[#303030] text-white border-t border-white/10 pb-24 lg:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-10 lg:gap-8">
             {/* Brand Column */}
@@ -149,7 +149,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/eligibility" className="hover:text-white transition-colors">
-                    {tNav("eligibility")}
+                    {isArabic ? tNav("eligibility") : "Check My Eligibility"}
                   </Link>
                 </li>
               </ul>
@@ -190,6 +190,14 @@ export function Footer() {
                 {isArabic ? ar.colContact : "Contact"}
               </h3>
               <ul className="space-y-3 text-sm text-white/80">
+                <li className="flex items-center gap-2.5">
+                  <span className="w-7 h-7 rounded-lg bg-white/[0.08] border border-white/15 flex items-center justify-center shrink-0">
+                    <User className="w-3.5 h-3.5 text-white/75" />
+                  </span>
+                  <span className="font-medium text-white">
+                    {SITE_CONFIG.contactName}
+                  </span>
+                </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-lg bg-white/[0.08] border border-white/15 flex items-center justify-center shrink-0">
                     <Phone className="w-3.5 h-3.5 text-white/75" />

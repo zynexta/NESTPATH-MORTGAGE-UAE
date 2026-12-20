@@ -99,7 +99,7 @@ export function MobileBottomNav() {
               animate={{ y: 0 }}
               exit={prefersReducedMotion ? undefined : { y: "100%" }}
               transition={{ type: "spring", stiffness: 340, damping: 34 }}
-              className="lg:hidden fixed inset-x-0 bottom-[68px] z-40 bg-white rounded-t-[26px] shadow-[0_-20px_60px_rgba(0,0,0,0.28)] max-h-[75vh] flex flex-col"
+              className="lg:hidden fixed inset-x-3 bottom-[88px] mx-auto max-w-md z-40 bg-white rounded-[24px] border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.28)] max-h-[70vh] flex flex-col"
             >
               {/* Drag Handle */}
               <div className="pt-3 pb-1 flex justify-center shrink-0">
@@ -357,12 +357,12 @@ export function MobileBottomNav() {
         )}
       </AnimatePresence>
 
-      {/* Fixed Bottom Navigation Bar (Mobile & Tablet only) */}
+      {/* Floating iOS-Style Pill Bottom Navigation Bar (Mobile & Tablet only) */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-black/10 shadow-[0_-8px_28px_rgba(0,0,0,0.1)] pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-3 inset-x-3 mx-auto max-w-md z-50 bg-white/95 backdrop-blur-xl rounded-2xl border border-black/10 shadow-[0_14px_40px_rgba(0,0,0,0.22)]"
       >
-        <div className="grid grid-cols-5 gap-1 px-2 py-1.5 h-[68px]">
+        <div className="grid grid-cols-5 gap-1 p-1.5 h-[62px]">
           <Link
             href="/"
             onClick={() => setActiveSheet(null)}
