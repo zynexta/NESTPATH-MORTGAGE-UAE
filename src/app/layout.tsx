@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/common/BackToTop";
 import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
@@ -72,6 +73,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileBottomNav />
           <BackToTop />
           <FloatingWhatsApp />
         </LanguageProvider>

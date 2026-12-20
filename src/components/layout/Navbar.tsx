@@ -3,12 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  Menu,
-  X,
-  ArrowRight,
-} from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { MAIN_NAV, SITE_CONFIG } from "@/data/site";
 import { NestpathLogo } from "@/components/common/NestpathLogo";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
@@ -20,8 +15,6 @@ export function Navbar() {
   const { isArabic, toggleLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
   const tNav = (label: string) =>
@@ -76,7 +69,7 @@ export function Navbar() {
             />
           </div>
 
-          {/* Center: White Rectangular Navigation Bar with Subtle Radius */}
+          {/* Center: White Rectangular Navigation Bar (Desktop) */}
           <nav
             className="hidden lg:flex items-center bg-white rounded-xl p-2 shadow-[0_8px_28px_rgba(0,0,0,0.18)] gap-0.5"
             aria-label="Main Navigation"
@@ -163,7 +156,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Compact EN/AR Sliding Toggle + WhatsApp + Check My Eligibility (Uniform h-10 Alignment) */}
+          {/* Right: Desktop Controls (Uniform h-10 Alignment) */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -213,8 +206,8 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-1.5">
+          {/* Mobile Top Controls: Clean EN|AR Toggle + Eligibility Button (No Hamburger) */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleLang}
@@ -245,99 +238,13 @@ export function Navbar() {
             </button>
             <Link
               href="/eligibility"
-              className="h-9 inline-flex items-center px-3 rounded-lg border border-white/40 bg-white/10 text-xs font-medium text-white"
+              className="h-9 inline-flex items-center px-3.5 rounded-lg border border-white/40 bg-white/10 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors"
             >
               {isArabic ? tNav("eligibilityShort") : "Eligibility"}
             </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-white/30 bg-black/30 text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-black/10 max-h-[calc(100vh-5rem)] overflow-y-auto shadow-2xl">
-          <div className="px-4 py-4 space-y-1">
-            {MAIN_NAV.map((item) => {
-              const hasChildren = Boolean(item.children?.length);
-              const isExpanded = mobileExpanded === item.label;
-
-              if (!hasChildren) {
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-3 px-2 text-sm font-medium text-black border-b border-black/10"
-                  >
-                    {tNav(item.label)}
-                  </Link>
-                );
-              }
-
-              return (
-                <div key={item.label} className="border-b border-black/10">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileExpanded(isExpanded ? null : item.label)
-                    }
-                    className="w-full flex items-center justify-between py-3 px-2 text-sm font-medium text-black cursor-pointer"
-                  >
-                    <span>{tNav(item.label)}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isExpanded && item.children && (
-                    <div className="pb-3 ps-4 space-y-1">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href + child.label}
-                          href={child.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="block py-2 px-2 text-sm text-[#303030] hover:text-black"
-                        >
-                          {tNav(child.label)}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <a
-                href={SITE_CONFIG.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-black text-sm font-medium text-black"
-              >
-                <WhatsAppIcon className="w-4 h-4" color="#25D366" />
-                <span>{tNav("whatsappAdvisor")}</span>
-              </a>
-              <Link
-                href="/eligibility"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-black text-white text-sm font-medium"
-              >
-                <span>{tNav("eligibility")}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
