@@ -70,6 +70,39 @@ export const SITE_CONFIG = {
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
+    label: "Calculators",
+    href: "/calculators",
+    children: [
+      {
+        label: "Mortgage Calculator",
+        href: "/calculators/mortgage-calculator",
+        description: "Estimate monthly repayments, total interest, and principal.",
+      },
+      {
+        label: "Eligibility Calculator",
+        href: "/calculators/eligibility-calculator",
+        description: "Estimate borrowing capacity based on income & DBR.",
+      },
+    ],
+  },
+  { label: "Islamic Finance", href: "/islamic-finance" },
+  {
+    label: "Refinance",
+    href: "/refinance",
+    children: [
+      {
+        label: "Buyout & Mortgage Transfer",
+        href: "/refinance/buyout-mortgage-transfer",
+        description: "Move an existing mortgage to review rates and terms.",
+      },
+      {
+        label: "Equity Release",
+        href: "/refinance/equity-release",
+        description: "Unlock capital tied up in an existing UAE property.",
+      },
+    ],
+  },
+  {
     label: "Home Loans",
     href: "/home-loans",
     children: [
@@ -121,39 +154,6 @@ export const MAIN_NAV: NavItem[] = [
     ],
   },
   {
-    label: "Refinance",
-    href: "/refinance",
-    children: [
-      {
-        label: "Buyout & Mortgage Transfer",
-        href: "/refinance/buyout-mortgage-transfer",
-        description: "Move an existing mortgage to review rates and terms.",
-      },
-      {
-        label: "Equity Release",
-        href: "/refinance/equity-release",
-        description: "Unlock capital tied up in an existing UAE property.",
-      },
-    ],
-  },
-  {
-    label: "Calculators",
-    href: "/calculators",
-    children: [
-      {
-        label: "Mortgage Calculator",
-        href: "/calculators/mortgage-calculator",
-        description: "Estimate monthly repayments, total interest, and principal.",
-      },
-      {
-        label: "Eligibility Calculator",
-        href: "/calculators/eligibility-calculator",
-        description: "Estimate borrowing capacity based on income & DBR.",
-      },
-    ],
-  },
-  { label: "Islamic Finance", href: "/islamic-finance" },
-  {
     label: "About Us",
     href: "/about/faqs",
     children: [
@@ -174,7 +174,6 @@ export const MAIN_NAV: NavItem[] = [
       },
     ],
   },
-  { label: "Partners", href: "/partners" },
 ];
 
 export const TEAM_PLACEHOLDERS = [
