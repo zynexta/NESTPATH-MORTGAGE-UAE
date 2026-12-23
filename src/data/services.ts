@@ -12,7 +12,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     overviewHeading: "Stepping into homeownership with clarity.",
     overviewParagraphs: [
       "Buying your first home in the UAE involves more than comparing headline rates. From understanding Loan-to-Value (LTV) limits and Debt-Burden Ratio (DBR) rules to budgeting for land department and valuation fees, every detail affects what you can comfortably afford.",
-      "NESTPATH helps first-time buyers structure their pre-approval early, compare conventional and Islamic options side by side, and coordinate with lenders, agents, and conveyancers through to key handover.",
+      "NESTPATH helps first-time buyers structure their pre-approval early, compare conventional and Islamic options side by side, and coordinate with banks, agents, and conveyancers through to key handover.",
     ],
     whoItIsFor: [
       "Salaried UAE residents transitioning from renting to owning their primary residence",
@@ -34,7 +34,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       {
         title: "Conventional & Islamic Options",
         description:
-          "Compare fixed, variable, and Sharia-compliant profit-rate structures across suitable UAE lenders.",
+          "Compare fixed, variable, and Sharia-compliant profit-rate structures across suitable UAE banks.",
       },
       {
         title: "End-to-End Coordination",
@@ -59,7 +59,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
         step: "02",
         title: "Pre-Approval Submission",
         description:
-          "Prepare and submit a clean application package to lenders aligned with your profile.",
+          "Prepare and submit a clean application package to banks aligned with your profile.",
       },
       {
         step: "03",
@@ -111,9 +111,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
         summary: "Estimate monthly repayments and total interest.",
       },
       {
-        label: "Eligibility Calculator",
-        href: "/calculators/eligibility-calculator",
-        summary: "Estimate your borrowing capacity based on income.",
+        label: "Check My Eligibility",
+        href: "/eligibility",
+        summary: "Answer quick questions to check your UAE mortgage readiness.",
       },
       {
         label: "Islamic Finance",
@@ -123,7 +123,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     seoTitle: "First Home Mortgages UAE | NESTPATH Mortgage Brokers",
     seoDescription:
-      "Tailored mortgage guidance for first-time home buyers in the UAE. Understand down payments, pre-approval, and lender options with NESTPATH.",
+      "Tailored mortgage guidance for first-time home buyers in the UAE. Understand down payments, pre-approval, and bank options with NESTPATH.",
   },
 
   "off-plan-handover": {
@@ -146,7 +146,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     benefits: [
       {
-        title: "Developer-Approved Lender Matching",
+        title: "Developer-Approved Bank Matching",
         description:
           "Identify banks that actively finance your specific project and construction stage.",
       },
@@ -175,7 +175,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       },
       {
         step: "02",
-        title: "Lender Selection",
+        title: "Bank Selection",
         description:
           "Match your project with banks that accept the developer and completion stage.",
       },
@@ -218,7 +218,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       {
         question: "Can non-residents finance an off-plan handover?",
         answer:
-          "Selected UAE lenders offer handover financing for non-residents on completed or near-completion properties, subject to higher down payment requirements.",
+          "Selected UAE banks offer handover financing for non-residents on completed or near-completion properties, subject to higher down payment requirements.",
       },
     ],
     relatedSlugs: [
@@ -258,7 +258,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     benefits: [
       {
-        title: "Targeted Lender Access",
+        title: "Targeted Bank Access",
         description:
           "We identify UAE banks whose non-resident policy explicitly covers your country of residence and income currency.",
       },
@@ -276,7 +276,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     eligibilityConsiderations: [
       "Non-resident mortgages typically require a higher minimum down payment (commonly starting around 40%–50%, depending on the bank).",
       "Verifiable regular income or business financials in an accepted jurisdiction are required.",
-      "Lenders generally restrict non-resident financing to ready, completed properties in approved freehold zones.",
+      "Banks generally restrict non-resident financing to ready, completed properties in approved freehold zones.",
     ],
     processSteps: [
       {
@@ -324,19 +324,19 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       {
         question: "What is the typical down payment for non-residents?",
         answer:
-          "Non-resident buyers are generally required to contribute a higher down payment than UAE residents, typically starting from 40% depending on the lender and property.",
+          "Non-resident buyers are generally required to contribute a higher down payment than UAE residents, typically starting from 40% depending on the bank and property.",
       },
     ],
     relatedSlugs: [
       {
-        label: "Saudi Buyers in Dubai",
-        href: "/home-loans/saudi-buyers-in-dubai",
-        summary: "Dedicated support for KSA residents investing in Dubai.",
+        label: "Mortgage in Dubai",
+        href: "/home-loans/mortgage-in-dubai",
+        summary: "Explore residential financing across Dubai communities.",
       },
       {
-        label: "Eligibility Calculator",
-        href: "/calculators/eligibility-calculator",
-        summary: "Estimate non-resident borrowing capacity.",
+        label: "Check My Eligibility",
+        href: "/eligibility",
+        summary: "Check non-resident mortgage readiness in 2 minutes.",
       },
     ],
     seoTitle: "Non-Resident Mortgages UAE | NESTPATH Mortgage Brokers",
@@ -369,7 +369,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
           "Accurate budgeting for DLD 4% transfer fees, mortgage registration (0.25%), and trustee office charges.",
       },
       {
-        title: "Broad Lender Coverage",
+        title: "Broad Bank Coverage",
         description:
           "Compare fixed, variable, and Islamic structures across UAE banks active in Dubai.",
       },
@@ -440,103 +440,6 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "Expert mortgage guidance for buying residential property in Dubai. Understand DLD fees, Form F timelines, and UAE bank options.",
   },
 
-  "saudi-buyers-in-dubai": {
-    slug: "saudi-buyers-in-dubai",
-    category: "home-loans",
-    title: "Saudi Buyers in Dubai",
-    eyebrow: "Home Loans · KSA Cross-Border",
-    subtitle:
-      "Dedicated mortgage guidance for Saudi nationals and KSA residents investing in Dubai real estate.",
-    heroImage: "/images/hero-architecture.jpg",
-    overviewHeading: "Seamless cross-border property finance for KSA buyers.",
-    overviewParagraphs: [
-      "Dubai remains a preferred destination for Saudi nationals and KSA-based executives seeking second homes and long-term real estate investments. While Saudi buyers can purchase freehold property in Dubai straightforwardly, arranging UAE bank financing from Saudi Arabia requires navigating specific lender policies.",
-      "NESTPATH helps KSA-based salaried professionals, business owners, and investors secure both conventional and Sharia-compliant mortgages in Dubai with clear documentation guidance.",
-    ],
-    whoItIsFor: [
-      "Saudi nationals purchasing residential villas or apartments in Dubai",
-      "Expatriate executives residing and earning in Saudi Arabia",
-      "KSA investors seeking Sharia-compliant (Islamic) property finance in the UAE",
-    ],
-    benefits: [
-      {
-        title: "Sharia-Compliant Priority",
-        description:
-          "Access Ijara and Murabaha financing options from leading UAE Islamic banks.",
-      },
-      {
-        title: "KSA Income Recognition",
-        description:
-          "Match with UAE lenders experienced in assessing SAR salaries, SIMAH credit reports, and Saudi business financials.",
-      },
-      {
-        title: "Structured Remote Coordination",
-        description:
-          "Minimise unnecessary travel with clear checklists and coordinated valuation and transfer scheduling.",
-      },
-    ],
-    eligibilityConsiderations: [
-      "Saudi nationals may qualify for specific GCC-national or non-resident lending policies depending on the bank.",
-      "SAR bank statements, salary letters, and credit bureau reports (SIMAH) are commonly requested.",
-      "Higher down payment thresholds generally apply compared to UAE residents.",
-    ],
-    processSteps: [
-      {
-        step: "01",
-        title: "Profile Assessment",
-        description: "Review SAR income, residency status, and Islamic or conventional preference.",
-      },
-      {
-        step: "02",
-        title: "KSA Document Prep",
-        description: "Organise passport, national ID/Iqama, bank statements, and SIMAH report.",
-      },
-      {
-        step: "03",
-        title: "UAE Bank Pre-Approval",
-        description: "Secure conditional financing terms prior to committing to a Dubai unit.",
-      },
-      {
-        step: "04",
-        title: "Dubai Property Transfer",
-        description: "Coordinate valuation, NOC, and DLD trustee completion.",
-      },
-    ],
-    requiredDocuments: [
-      {
-        category: "KSA Applicant Documents",
-        items: [
-          "Passport & Saudi National ID (or Iqama for KSA residents)",
-          "Salary certificate / Chamber of Commerce attested letter or company CR",
-          "6 months' KSA bank statements",
-          "SIMAH credit report",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "Can Saudi buyers choose Islamic finance in Dubai?",
-        answer:
-          "Yes. Several UAE Islamic banks and Islamic banking windows offer Sharia-compliant Ijara or Murabaha financing to eligible Saudi nationals and KSA residents.",
-      },
-    ],
-    relatedSlugs: [
-      {
-        label: "Non-Resident Mortgages",
-        href: "/home-loans/non-resident",
-        summary: "General non-resident UAE lending guidelines.",
-      },
-      {
-        label: "Islamic Finance",
-        href: "/islamic-finance",
-        summary: "Learn how Sharia-compliant home finance works.",
-      },
-    ],
-    seoTitle: "Mortgages for Saudi Buyers in Dubai | NESTPATH",
-    seoDescription:
-      "Cross-border Dubai mortgage guidance for Saudi nationals and KSA residents, including Islamic finance options.",
-  },
-
   "buying-in-sharjah": {
     slug: "buying-in-sharjah",
     category: "home-loans",
@@ -547,7 +450,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     heroImage: "/images/residential-interior.jpg",
     overviewHeading: "Financing your home in Sharjah.",
     overviewParagraphs: [
-      "Sharjah has expanded its modern residential master developments, attracting families and long-term residents looking for spacious communities and strong value. However, property ownership structures in Sharjah—including freehold and 100-year usufruct arrangements—require lenders familiar with Sharjah Real Estate Registration Department (SRERD) procedures.",
+      "Sharjah has expanded its modern residential master developments, attracting families and long-term residents looking for spacious communities and strong value. However, property ownership structures in Sharjah—including freehold and 100-year usufruct arrangements—require banks familiar with Sharjah Real Estate Registration Department (SRERD) procedures.",
       "NESTPATH connects buyers with UAE banks actively financing approved Sharjah developments.",
     ],
     whoItIsFor: [
@@ -557,7 +460,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     benefits: [
       {
-        title: "Sharjah Lender Mapping",
+        title: "Sharjah Bank Mapping",
         description:
           "Focus only on banks that actively finance your specific Sharjah project and ownership type.",
       },
@@ -619,7 +522,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     seoTitle: "Buying Property in Sharjah with a Mortgage | NESTPATH",
     seoDescription:
-      "Mortgage advisory for residential buyers in Sharjah. Navigate SRERD transfers and approved lenders with NESTPATH.",
+      "Mortgage advisory for residential buyers in Sharjah. Navigate SRERD transfers and approved banks with NESTPATH.",
   },
 
   "buying-in-ajman": {
@@ -632,8 +535,8 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     heroImage: "/images/commercial-architecture.jpg",
     overviewHeading: "Practical mortgage solutions for Ajman property buyers.",
     overviewParagraphs: [
-      "Ajman offers appealing entry price points for both end-users and yield-focused residential buyers. Because minimum loan amounts and property valuation criteria vary by lender, selecting the right bank from the start is essential.",
-      "NESTPATH helps you identify UAE lenders that support Ajman freehold properties and guides you through Ajman Department of Land and Real Estate Regulation procedures.",
+      "Ajman offers appealing entry price points for both end-users and yield-focused residential buyers. Because minimum loan amounts and property valuation criteria vary by bank, selecting the right bank from the start is essential.",
+      "NESTPATH helps you identify UAE banks that support Ajman freehold properties and guides you through Ajman Department of Land and Real Estate Regulation procedures.",
     ],
     whoItIsFor: [
       "First-time buyers seeking lower entry-price residential options in the UAE",
@@ -658,7 +561,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     processSteps: [
       {
         step: "01",
-        title: "Eligibility & Lender Fit",
+        title: "Eligibility & Bank Fit",
         description: "Confirm banks that finance your target property type and loan size in Ajman.",
       },
       {
@@ -685,7 +588,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       {
         question: "Do all UAE banks offer mortgages in Ajman?",
         answer:
-          "Only selected UAE banks actively finance properties in Ajman, often with specific minimum property value or loan amount criteria. An advisor helps you approach the right lenders first.",
+          "Only selected UAE banks actively finance properties in Ajman, often with specific minimum property value or loan amount criteria. An advisor helps you approach the right banks first.",
       },
     ],
     relatedSlugs: [
@@ -838,7 +741,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       {
         step: "03",
         title: "Liability Letter & Transfer",
-        description: "Coordinate settlement with your existing lender and register the new mortgage.",
+        description: "Coordinate settlement with your existing bank and register the new mortgage.",
       },
     ],
     requiredDocuments: [
@@ -990,7 +893,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       },
     ],
     eligibilityConsiderations: [
-      "Islamic banks follow the same UAE Central Bank LTV and 50% DBR regulations as conventional lenders.",
+      "Islamic banks follow the same UAE Central Bank LTV and 50% DBR regulations as conventional banks.",
       "Available for ready properties, selected off-plan handovers, and refinancing buyouts.",
     ],
     processSteps: [

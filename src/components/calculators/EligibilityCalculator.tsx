@@ -218,7 +218,7 @@ export function EligibilityCalculator() {
         <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#f7f7f7] border border-black/10 text-xs text-[#303030]/80 leading-relaxed">
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-black" />
           <p>
-            <strong>Estimation Assumptions:</strong> Uses a 50% Debt-Burden Ratio (DBR) ceiling, 5% monthly allowance on credit card limits, and indicative minimum down payments (15% UAE National, 20% Resident, 40% Non-Resident). Actual lender underwriting, stress-test rates, and age caps vary by bank.
+            <strong>Estimation Assumptions:</strong> Uses a 50% Debt-Burden Ratio (DBR) ceiling, 5% monthly allowance on credit card limits, and indicative minimum down payments (15% UAE National, 20% Resident, 40% Non-Resident). Actual bank underwriting, stress-test rates, and age caps vary by bank.
           </p>
         </div>
       </div>

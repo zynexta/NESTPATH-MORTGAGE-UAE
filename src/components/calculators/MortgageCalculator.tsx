@@ -212,7 +212,7 @@ export function MortgageCalculator({ compact = false }: MortgageCalculatorProps)
           <p>
             {isArabic
               ? ar.disclaimer
-              : "Results are illustrative estimates based on standard reducing-balance amortisation. Actual terms depend on lender approval and individual circumstances."}
+              : "Results are illustrative estimates based on standard reducing-balance amortisation. Actual terms depend on bank approval and individual circumstances."}
           </p>
         </div>
       </div>

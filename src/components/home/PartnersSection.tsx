@@ -9,7 +9,7 @@ export function PartnersSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <SectionHeading
-            eyebrow="Lender & Industry Network"
+            eyebrow="Bank & Industry Network"
             title="Connecting you with relevant UAE financial institutions."
             description="Official partner bank and real estate institution logos will appear here upon formal approval."
           />

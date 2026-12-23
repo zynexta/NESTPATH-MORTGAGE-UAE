@@ -168,7 +168,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               Eligibility Considerations
             </p>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-black">
-              What UAE lenders typically review.
+              What UAE banks typically review.
             </h2>
             <ul className="space-y-3.5 pt-2">
               {data.eligibilityConsiderations.map((point) => (

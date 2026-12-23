@@ -13,7 +13,7 @@ const OPEN_ROLES = [
     title: "Mortgage Advisor (UAE)",
     type: "Full-Time · Advisory",
     summary:
-      "Guide residential and investor clients through pre-approval, lender comparison, and property transfer.",
+      "Guide residential and investor clients through pre-approval, bank comparison, and property transfer.",
   },
   {
     title: "Mortgage Operations & Case Coordinator",

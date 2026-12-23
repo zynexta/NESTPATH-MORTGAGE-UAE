@@ -24,7 +24,7 @@ const GUIDE_TOPICS = [
   {
     tag: "International Buyers",
     title: "Non-Resident & International Buyers",
-    body: "International investors—including GCC and Saudi buyers in Dubai—can access dedicated non-resident mortgage options through selected UAE lenders. An advisor clarifies country eligibility, minimum equity requirements, and cross-border documentation before you commit.",
+    body: "International investors—including GCC and Saudi buyers in Dubai—can access dedicated non-resident mortgage options through selected UAE banks. An advisor clarifies country eligibility, minimum equity requirements, and cross-border documentation before you commit.",
     href: "/home-loans/non-resident",
     linkLabel: "Explore non-resident mortgages",
   },
@@ -64,7 +64,7 @@ export function SEOContentSection() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => scrollByCard("left")}
@@ -84,10 +84,10 @@ export function SEOContentSection() {
           </div>
         </div>
 
-        {/* Compact Side-Scrollable Cards */}
+        {/* Mobile Side-Scrollable Cards / Desktop Fixed 4-Column Grid */}
         <div
           ref={scrollRef}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none pb-2 lg:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {GUIDE_TOPICS.map((topic, idx) => {
             const arTopic = ar.topics[idx];
@@ -95,7 +95,7 @@ export function SEOContentSection() {
               <Link
                 key={topic.title}
                 href={topic.href}
-                className="group snap-start shrink-0 w-[76vw] sm:w-[290px] lg:w-[305px] bg-[#f7f7f7] rounded-2xl border border-black/10 p-5 flex flex-col justify-between hover:bg-white hover:border-black/30 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] transition-all duration-200"
+                className="group snap-start shrink-0 lg:shrink w-[76vw] sm:w-[290px] lg:w-auto bg-[#f7f7f7] rounded-2xl border border-black/10 p-5 flex flex-col justify-between hover:bg-white hover:border-black/30 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] transition-all duration-200"
               >
                 <div>
                   <span className="inline-block text-[10px] font-medium uppercase tracking-[0.16em] text-[#303030]/65 px-2.5 py-0.5 rounded-md bg-white border border-black/10 mb-3">

@@ -16,7 +16,7 @@ export default function PartnersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Partners" }]} tone="dark" />
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/60 mb-3">
-            Lender &amp; Industry Ecosystem
+            Bank &amp; Industry Ecosystem
           </p>
           <h1 className="font-heading font-bold text-3xl sm:text-5xl text-white max-w-3xl leading-[1.08]">
             Trusted Partners

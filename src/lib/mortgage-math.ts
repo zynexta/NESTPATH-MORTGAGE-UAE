@@ -84,7 +84,7 @@ export interface EligibilityResult {
 /**
  * Frontend-only indicative eligibility estimator.
  * Uses a 50% Debt-Burden Ratio (DBR) ceiling and standard 5% credit card limit factor
- * as a general UAE regulatory illustration. Actual bank underwriting varies by lender.
+ * as a general UAE regulatory illustration. Actual bank underwriting varies by bank.
  */
 export function calculateEligibility({
   monthlyIncome,

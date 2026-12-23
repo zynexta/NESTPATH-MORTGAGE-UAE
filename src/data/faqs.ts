@@ -11,13 +11,13 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
     category: "Eligibility",
     question: "How is mortgage eligibility assessed by UAE banks?",
     answer:
-      "Lenders typically evaluate your monthly income, employment stability or business financials, existing financial commitments (including car loans, personal loans, and a percentage of credit card limits), and your Debt-Burden Ratio (DBR). Under UAE Central Bank rules, total monthly debt obligations generally cannot exceed 50% of gross monthly income, though individual bank policies vary.",
+      "Banks typically evaluate your monthly income, employment stability or business financials, existing financial commitments (including car loans, personal loans, and a percentage of credit card limits), and your Debt-Burden Ratio (DBR). Under UAE Central Bank rules, total monthly debt obligations generally cannot exceed 50% of gross monthly income, though individual bank policies vary.",
   },
   {
     category: "Non-Residents",
     question: "Can non-residents apply for a mortgage in Dubai or the wider UAE?",
     answer:
-      "Yes. Selected UAE banks offer residential mortgages to non-resident buyers and international investors, subject to country eligibility, verifiable overseas income, and higher minimum down payment requirements compared to UAE residents. NESTPATH helps structure documentation and identify lenders whose criteria match your profile.",
+      "Yes. Selected UAE banks offer residential mortgages to non-resident buyers and international investors, subject to country eligibility, verifiable overseas income, and higher minimum down payment requirements compared to UAE residents. NESTPATH helps structure documentation and identify banks whose criteria match your profile.",
   },
   {
     category: "Refinancing",
@@ -29,13 +29,13 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
     category: "Documentation",
     question: "What documents are typically required for mortgage pre-approval?",
     answer:
-      "For salaried applicants, banks commonly request a passport and Emirates ID copy, residence visa, salary certificate, recent payslips, and 3 to 6 months of personal bank statements. Self-employed applicants are usually asked for trade licences, audited or management financials, and business bank statements. Exact requirements depend on the lender.",
+      "For salaried applicants, banks commonly request a passport and Emirates ID copy, residence visa, salary certificate, recent payslips, and 3 to 6 months of personal bank statements. Self-employed applicants are usually asked for trade licences, audited or management financials, and business bank statements. Exact requirements depend on the bank.",
   },
   {
     category: "Islamic Finance",
     question: "How does Islamic home finance differ from a conventional mortgage?",
     answer:
-      "Islamic home finance avoids interest (riba) and instead uses Sharia-compliant structures such as Ijara (lease-to-own) or Murabaha (cost-plus sale). Rather than an interest rate, lenders apply a profit rate, and the underlying contract structure is reviewed by a Sharia supervisory board. Both UAE nationals and expatriates can apply for Islamic financing.",
+      "Islamic home finance avoids interest (riba) and instead uses Sharia-compliant structures such as Ijara (lease-to-own) or Murabaha (cost-plus sale). Rather than an interest rate, banks apply a profit rate, and the underlying contract structure is reviewed by a Sharia supervisory board. Both UAE nationals and expatriates can apply for Islamic financing.",
   },
 ];
 

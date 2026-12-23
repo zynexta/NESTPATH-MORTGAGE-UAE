@@ -99,11 +99,6 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/home-loans/saudi-buyers-in-dubai" className="hover:text-white transition-colors">
-                    {tNav("Saudi Buyers in Dubai")}
-                  </Link>
-                </li>
-                <li>
                   <Link href="/home-loans/commercial-mortgages" className="hover:text-white transition-colors">
                     {tNav("Commercial Mortgages")}
                   </Link>
@@ -140,11 +135,6 @@ export function Footer() {
                 <li>
                   <Link href="/calculators/mortgage-calculator" className="hover:text-white transition-colors">
                     {tNav("Mortgage Calculator")}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/calculators/eligibility-calculator" className="hover:text-white transition-colors">
-                    {tNav("Eligibility Calculator")}
                   </Link>
                 </li>
                 <li>

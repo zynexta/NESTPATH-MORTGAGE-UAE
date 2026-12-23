@@ -27,7 +27,7 @@ export default function TermsPage() {
             All content, rate ranges, calculators, and eligibility estimators on the NESTPATH website are provided for general informational and illustrative purposes only. They do not constitute financial advice, a formal mortgage offer, or a commitment to lend.
           </p>
           <h2 className="font-heading font-bold text-xl text-black pt-2">
-            2. Subject to Lender Underwriting
+            2. Subject to Bank Underwriting
           </h2>
           <p>
             Final mortgage approval, Loan-to-Value (LTV) limits, interest or profit rates, and fees are determined solely by the relevant UAE lending institution following formal underwriting and independent property valuation.

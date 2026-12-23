@@ -57,7 +57,7 @@ const WORK_STEPS = [
     title: "Application & Documentation Support",
     arTitle: "دعم التقديم والمستندات",
     description:
-      "We guide you through the application process, helping prepare the required documents and coordinate with the relevant lender.",
+      "We guide you through the application process, helping prepare the required documents and coordinate with the relevant bank.",
     arDescription:
       "نرشدك خلال عملية التقديم ونساعدك في تجهيز المستندات المطلوبة والتنسيق مع الجهة الممولة.",
   },
@@ -160,7 +160,7 @@ const FINANCING_CAPABILITIES = [
     title: "Land & Plot Financing",
     arTitle: "تمويل الأراضي",
     description:
-      "Guidance on financing land and plots, subject to property eligibility and lender requirements.",
+      "Guidance on financing land and plots, subject to property eligibility and bank requirements.",
     arDescription: "إرشاد حول تمويل الأراضي وفق أهلية العقار ومتطلبات الممول.",
     href: "/contact",
   },

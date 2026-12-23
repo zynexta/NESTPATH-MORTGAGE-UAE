@@ -8,7 +8,7 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 export const metadata: Metadata = {
   title: "Mortgage Refinance & Equity Release UAE",
   description:
-    "Review your existing UAE mortgage, transfer to a new lender, or unlock equity from your property with NESTPATH Mortgage Brokers.",
+    "Review your existing UAE mortgage, transfer to a new bank, or unlock equity from your property with NESTPATH Mortgage Brokers.",
 };
 
 export default function RefinanceHubPage() {

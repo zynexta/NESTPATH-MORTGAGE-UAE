@@ -8,7 +8,6 @@ const HOME_LOAN_SLUGS = [
   "off-plan-handover",
   "non-resident",
   "mortgage-in-dubai",
-  "saudi-buyers-in-dubai",
   "buying-in-sharjah",
   "buying-in-ajman",
   "commercial-mortgages",

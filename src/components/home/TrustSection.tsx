@@ -18,7 +18,7 @@ import { AR_TRANSLATIONS } from "@/data/translations";
 
 const TRUST_INDICATORS = [
   { icon: ShieldCheck, label: "UAE Compliant Guidance" },
-  { icon: Layers, label: "Lender Network Access" },
+  { icon: Layers, label: "Bank Network Access" },
   { icon: Zap, label: "End-to-End Support" },
 ];
 
@@ -44,7 +44,7 @@ const TRUST_CARDS = [
     icon: FileCheck2,
     title: "Support Through Documentation",
     description:
-      "From salary certificates and bank statements to corporate financials, we help organise clean, lender-ready files.",
+      "From salary certificates and bank statements to corporate financials, we help organise clean, bank-ready files.",
     href: "/eligibility",
   },
   {
@@ -112,7 +112,7 @@ export function TrustSection() {
             <p className="text-sm text-[#BDBDBD] leading-relaxed max-w-md">
               {isArabic
                 ? ar.description
-                : "Property financing in the UAE involves strict Central Bank ratios, lender-specific policies, and tight transfer timelines. We bring clarity to every stage."}
+                : "Property financing in the UAE involves strict Central Bank ratios, bank-specific policies, and tight transfer timelines. We bring clarity to every stage."}
             </p>
 
             {/* Three Compact Trust Indicators */}

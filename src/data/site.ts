@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
     {
       label: "Fixed Rate (Illustrative)",
       rate: "3.99% – 4.75%",
-      note: "Indicative range — subject to lender & profile",
+      note: "Indicative range — subject to bank & profile",
     },
     {
       label: "Variable Rate (Illustrative)",
@@ -45,19 +45,14 @@ export const SITE_CONFIG = {
     statusLabel: "Updated",
     rates: [
       {
-        rate: "3.99%",
+        rate: "4.10%",
         label: "3-year fixed",
         subtitle: "Stable rate, predictable payments",
       },
       {
-        rate: "4.19%",
+        rate: "5.19%",
         label: "5-year fixed",
         subtitle: "Longer term rate security",
-      },
-      {
-        rate: "7.00%",
-        label: "Variable",
-        subtitle: "Rate that moves with the market",
       },
     ],
     footnote:
@@ -93,11 +88,6 @@ export const MAIN_NAV: NavItem[] = [
         description: "Tailored home loans across Dubai communities.",
       },
       {
-        label: "Saudi Buyers in Dubai",
-        href: "/home-loans/saudi-buyers-in-dubai",
-        description: "Cross-border mortgage support for KSA residents.",
-      },
-      {
         label: "Buying in Sharjah",
         href: "/home-loans/buying-in-sharjah",
         description: "Mortgage options for Sharjah freehold & usufruct.",
@@ -120,20 +110,8 @@ export const MAIN_NAV: NavItem[] = [
     ],
   },
   {
-    label: "Calculators",
-    href: "/calculators",
-    children: [
-      {
-        label: "Mortgage Calculator",
-        href: "/calculators/mortgage-calculator",
-        description: "Estimate monthly repayments, total interest, and principal.",
-      },
-      {
-        label: "Eligibility Calculator",
-        href: "/calculators/eligibility-calculator",
-        description: "Estimate borrowing capacity based on income & DBR.",
-      },
-    ],
+    label: "Mortgage Calculator",
+    href: "/calculators/mortgage-calculator",
   },
   { label: "Islamic Finance", href: "/islamic-finance" },
   {
@@ -210,7 +188,7 @@ export const TESTIMONIAL_PLACEHOLDERS = [
   },
   {
     quote:
-      "[Verified Client Testimonial Placeholder — Authentic client feedback regarding refinancing support and lender coordination will be published here once supplied.]",
+      "[Verified Client Testimonial Placeholder — Authentic client feedback regarding refinancing support and bank coordination will be published here once supplied.]",
     clientLabel: "[Client Name — Placeholder]",
     context: "Mortgage Refinance · UAE",
   },
@@ -233,11 +211,11 @@ export const PARTNER_PLACEHOLDERS = [
   },
   {
     name: "[UAE Banking Partner 03]",
-    category: "Regional Commercial & Mortgage Lender",
+    category: "Regional Commercial & Mortgage Bank",
   },
   {
     name: "[UAE Banking Partner 04]",
-    category: "International Wealth & Property Lender",
+    category: "International Wealth & Property Bank",
   },
   {
     name: "[Real Estate & Legal Partner 05]",

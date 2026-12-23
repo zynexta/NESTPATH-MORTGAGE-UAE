@@ -50,20 +50,20 @@ export default function CalculatorsHubPage() {
           </Link>
 
           <Link
-            href="/calculators/eligibility-calculator"
+            href="/eligibility"
             className="rounded-2xl border border-black/15 p-8 hover:border-black transition-colors group flex flex-col justify-between"
           >
             <div>
               <ShieldCheck className="w-7 h-7 text-black mb-5" strokeWidth={1.75} />
               <h2 className="font-heading font-bold text-2xl text-black">
-                Mortgage Eligibility Calculator
+                Check Your Mortgage Eligibility
               </h2>
               <p className="mt-3 text-base text-[#303030]/80 leading-relaxed">
-                Estimate how much you may be able to borrow in the UAE based on your monthly income, existing debt commitments, credit card limits, and residency status.
+                Complete our guided 2-minute eligibility check based on your property goals, income range, and residency status, and connect directly with an advisor.
               </p>
             </div>
             <div className="mt-8 pt-4 border-t border-black/10 flex items-center justify-between text-sm font-medium text-black">
-              <span>Open Eligibility Calculator</span>
+              <span>Check My Eligibility</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>

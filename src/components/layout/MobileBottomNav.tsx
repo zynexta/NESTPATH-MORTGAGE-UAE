@@ -51,8 +51,6 @@ export function MobileBottomNav() {
 
   const homeLoans =
     MAIN_NAV.find((i) => i.label === "Home Loans")?.children ?? [];
-  const calculators =
-    MAIN_NAV.find((i) => i.label === "Calculators")?.children ?? [];
   const refinance =
     MAIN_NAV.find((i) => i.label === "Refinance")?.children ?? [];
 
@@ -200,31 +198,28 @@ export function MobileBottomNav() {
 
                 {activeSheet === "calculators" && (
                   <>
-                    {calculators.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setActiveSheet(null)}
-                        className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#f7f7f7] border border-black/5 hover:border-black/20 transition-colors"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center text-black shrink-0">
-                            <Calculator className="w-4 h-4" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-heading font-bold text-sm text-black">
-                              {tNav(item.label)}
+                    <Link
+                      href="/calculators/mortgage-calculator"
+                      onClick={() => setActiveSheet(null)}
+                      className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#f7f7f7] border border-black/5 hover:border-black/20 transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center text-black shrink-0">
+                          <Calculator className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-heading font-bold text-sm text-black">
+                            {tNav("Mortgage Calculator")}
+                          </p>
+                          {!isArabic && (
+                            <p className="text-xs text-[#303030]/75 line-clamp-1 mt-0.5">
+                              Estimate monthly repayments, total interest, and principal.
                             </p>
-                            {!isArabic && (
-                              <p className="text-xs text-[#303030]/75 line-clamp-1 mt-0.5">
-                                {item.description}
-                              </p>
-                            )}
-                          </div>
+                          )}
                         </div>
-                        <ChevronRight className="w-4 h-4 text-[#303030]/50 shrink-0 rtl:rotate-180" />
-                      </Link>
-                    ))}
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#303030]/50 shrink-0 rtl:rotate-180" />
+                    </Link>
                     <Link
                       href="/eligibility"
                       onClick={() => setActiveSheet(null)}
