@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, Home, Info } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { useLanguage } from "@/context/LanguageContext";
@@ -111,20 +111,25 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Side: Frosted Glass Mortgage Rates Card */}
+          {/* Right Side: Two-Column White Mortgage Rates Card */}
           <motion.div
             initial={initialCard}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: "easeOut" }}
             className="lg:col-span-5 flex lg:justify-end"
           >
-            <div className="relative overflow-hidden w-full max-w-md bg-white/85 backdrop-blur-2xl backdrop-saturate-150 text-[#0F172A] rounded-[22px] shadow-[0_24px_64px_rgba(0,0,0,0.34),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/75 p-5 sm:p-7 lg:p-8">
+            <div className="relative overflow-hidden w-full max-w-md bg-white/92 backdrop-blur-2xl backdrop-saturate-150 text-black rounded-[22px] shadow-[0_24px_64px_rgba(0,0,0,0.34),inset_0_1px_1px_rgba(255,255,255,0.95)] border border-white/80 p-5 sm:p-6">
               {/* Card Header */}
-              <div className="flex items-center justify-between gap-4 pb-3.5 sm:pb-5 border-b border-slate-900/10">
-                <span className="font-heading font-bold text-sm sm:text-base text-[#0F172A]">
-                  {isArabic ? ar.cardHeader : heroRatesCard.headerLabel}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#15803D] bg-emerald-500/15 px-2.5 sm:px-3 py-1 rounded-full">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-xl bg-white border border-black/10 shadow-xs flex items-center justify-center text-black shrink-0">
+                    <Home className="w-4 h-4" strokeWidth={1.75} />
+                  </span>
+                  <span className="font-heading font-bold text-sm sm:text-base text-black truncate">
+                    {isArabic ? ar.cardHeader : heroRatesCard.headerLabel}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#15803D] bg-emerald-500/15 px-2.5 sm:px-3 py-1 rounded-full shrink-0">
                   <span
                     className="w-2 h-2 rounded-full bg-[#16A34A]"
                     aria-hidden="true"
@@ -133,25 +138,24 @@ export function Hero() {
                 </span>
               </div>
 
-              {/* Rate Rows */}
-              <div className="divide-y divide-slate-900/10">
+              {/* Two Side-by-Side Rate Boxes */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mt-4 sm:mt-5">
                 {ratesList.map((item) => (
                   <div
                     key={item.label}
-                    className="py-3 sm:py-5 flex items-center gap-3 sm:gap-5"
+                    className="bg-[#f2f2f2]/90 rounded-2xl border border-black/5 p-4 sm:p-5 flex flex-col justify-between"
                   >
                     <span
                       dir="ltr"
-                      className="font-heading font-bold text-2xl sm:text-[2rem] tracking-tight text-[#0F172A] w-20 sm:w-28 shrink-0"
+                      className="font-heading font-bold text-[1.75rem] sm:text-[2.15rem] tracking-tight text-black leading-none"
                     >
                       {item.rate}
                     </span>
-                    <div className="w-px h-8 sm:h-9 bg-slate-900/15 shrink-0" />
-                    <div className="min-w-0">
-                      <p className="font-heading font-bold text-sm sm:text-[15px] text-[#0F172A] leading-tight">
+                    <div className="mt-3 sm:mt-3.5">
+                      <p className="font-heading font-bold text-sm sm:text-[15px] text-black leading-snug">
                         {item.label}
                       </p>
-                      <p className="text-[11px] sm:text-xs text-[#475569] mt-0.5 sm:mt-1 leading-snug">
+                      <p className="text-[11px] sm:text-xs text-[#303030]/75 mt-1 leading-snug">
                         {item.subtitle}
                       </p>
                     </div>
@@ -160,14 +164,14 @@ export function Hero() {
               </div>
 
               {/* Card Footer */}
-              <div className="pt-3.5 sm:pt-4 border-t border-slate-900/10 space-y-2.5 sm:space-y-3">
-                <div className="flex items-start gap-2 text-xs text-[#475569] leading-relaxed">
-                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#64748B]" />
+              <div className="pt-4 mt-4 sm:mt-5 border-t border-black/10 space-y-3.5">
+                <div className="flex items-start gap-2 text-[11px] sm:text-xs text-[#303030]/75 leading-relaxed">
+                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#303030]/60" />
                   <p>{isArabic ? ar.cardFootnote : heroRatesCard.footnote}</p>
                 </div>
                 <Link
                   href={heroRatesCard.ctaHref}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A] hover:text-[#334155] transition-colors"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#181818] text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 hover:bg-black transition-colors"
                 >
                   <span>{isArabic ? ar.cardCta : heroRatesCard.ctaText}</span>
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />

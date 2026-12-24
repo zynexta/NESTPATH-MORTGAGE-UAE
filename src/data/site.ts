@@ -46,12 +46,12 @@ export const SITE_CONFIG = {
     rates: [
       {
         rate: "4.10%",
-        label: "3-year fixed",
+        label: "3-Year Fixed",
         subtitle: "Stable rate, predictable payments",
       },
       {
         rate: "5.19%",
-        label: "5-year fixed",
+        label: "5-Year Fixed",
         subtitle: "Longer term rate security",
       },
     ],

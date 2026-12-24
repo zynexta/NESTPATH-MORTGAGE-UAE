@@ -28,7 +28,7 @@ export function CalculatorPreview() {
             href="/eligibility"
             className="inline-flex items-center gap-2 text-sm font-medium text-black border-b border-black pb-1 hover:opacity-70 transition-opacity shrink-0"
           >
-            <span>{isArabic ? "تحقق من أهليتك" : "Check My Eligibility"}</span>
+            <span>{isArabic ? ar.checkEligibility : "Check My Eligibility"}</span>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
